@@ -25,7 +25,7 @@ class _ActivityRepository implements ActivityRepository {
   Future<Result<void, ActivityError>> startActivity(ActivityType type) async {
     try {
       final url = Uri.parse('${BuildFlags.baseURL}/api/activity/start');
-      final token = _storage.readString(StorageKeys.authToken);
+      final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.post(
         url,
@@ -57,7 +57,7 @@ class _ActivityRepository implements ActivityRepository {
   Future<Result<void, ActivityError>> endActivity(NewActivity activity) async {
     try {
       final url = Uri.parse('${BuildFlags.baseURL}/api/activity/end');
-      final token = _storage.readString(StorageKeys.authToken);
+      final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.post(
         url,
@@ -93,7 +93,7 @@ class _ActivityRepository implements ActivityRepository {
       final url = Uri.parse(
         '${BuildFlags.baseURL}/api/activity/current/$userID',
       );
-      final token = _storage.readString(StorageKeys.authToken);
+      final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.get(
         url,

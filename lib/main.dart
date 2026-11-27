@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
+import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
-
-import 'l10n/app_localizations.dart';
+import 'package:sprinter/l10n/app_localizations.dart';
 
 Future<void> main() async {
   // Initializes widget binding before running the app
@@ -19,19 +19,33 @@ Future<void> main() async {
   // Initialize use cases
   initialize();
 
+  // The splash stays until the saved user is loaded, so the app opens
+  // directly on the right screen.
+  final appState = AppState();
+  await appState.loadUser();
+
+  final router = createRouter(
+    initialLocation: appState.user != null ? AppRoutes.home : AppRoutes.login,
+  );
+
   // Remove native splash screen
   FlutterNativeSplash.remove();
 
   runApp(
-    ChangeNotifierProvider(
-      create: (_) => AppState(),
-      child: const SprinterApp(),
+    ChangeNotifierProvider.value(
+      value: appState,
+      child: SprinterApp(router: router),
     ),
   );
 }
 
+/// Root widget of the application.
 class SprinterApp extends StatelessWidget {
-  const SprinterApp({super.key});
+  /// Standard constructor.
+  const SprinterApp({super.key, required this.router});
+
+  /// Router of the application.
+  final GoRouter router;
 
   @override
   Widget build(BuildContext context) {
@@ -43,7 +57,7 @@ class SprinterApp extends StatelessWidget {
       themeMode: appState.theme,
       theme: lightTheme,
       darkTheme: darkTheme,
-      routerConfig: routes,
+      routerConfig: router,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

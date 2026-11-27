@@ -35,6 +35,9 @@ final class NewActivity {
 
   /// Transforms an [NewActivity] in a JSON.
   Map<String, dynamic> toJSON() {
-    return {'activity_type': activityType, 'start_date': startDate};
+    return {
+      'activity_type': activityType.name,
+      'start_date': startDate.toIso8601String(),
+    };
   }
 }

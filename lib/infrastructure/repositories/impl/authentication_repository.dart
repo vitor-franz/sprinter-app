@@ -52,7 +52,12 @@ class _AuthenticationRepository implements AuthenticationRepository {
         key: StorageKeys.authToken,
         value: body['token'],
       );
-      await _getUserFromToken();
+
+      final userResult = await _getUserFromToken();
+      if (userResult is Failure) {
+        await _clearSession();
+        return userResult;
+      }
 
       return .success(null);
     } catch (e, stackTrace) {
@@ -64,7 +69,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
   Future<Result<void, AuthenticationError>> _getUserFromToken() async {
     try {
       final url = Uri.parse('${BuildFlags.baseURL}/auth/me');
-      final token = _storage.readString(StorageKeys.authToken);
+      final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.get(
         url,
@@ -128,12 +133,24 @@ class _AuthenticationRepository implements AuthenticationRepository {
         key: StorageKeys.authToken,
         value: body['token'],
       );
-      await _getUserFromToken();
+
+      final userResult = await _getUserFromToken();
+      if (userResult is Failure) {
+        await _clearSession();
+        return userResult;
+      }
 
       return .success(null);
     } catch (e, stackTrace) {
       logger.e("failed to register", error: e, stackTrace: stackTrace);
       return .failure(.internalServerError);
     }
+  }
+
+  /// Removes the stored token and user, so a half-finished login doesn't
+  /// leave a token from one account next to the user of another.
+  Future<void> _clearSession() async {
+    await _storage.deleteString(StorageKeys.authToken);
+    await _storage.deleteString(StorageKeys.currentUser);
   }
 }

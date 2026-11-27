@@ -45,9 +45,8 @@ class AuthenticationRules {
       return emailResult;
     }
 
-    final passwordResult = _validatePassword(credentials.password);
-    if (passwordResult is Failure) {
-      return passwordResult;
+    if (credentials.password.isEmpty) {
+      return Result.failure(.invalidCredentialsError);
     }
 
     return Result.success(null);
@@ -56,7 +55,7 @@ class AuthenticationRules {
   static Result<void, AuthenticationError> validateRegister(
     UserCredentials credentials,
   ) {
-    final nameResult = _validateName(credentials.name!);
+    final nameResult = _validateName(credentials.name ?? '');
     if (nameResult is Failure) {
       return nameResult;
     }

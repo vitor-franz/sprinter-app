@@ -28,7 +28,9 @@ class _ProductRepository implements ProductRepository {
     final params = {"cursor": cursor.toString()};
 
     try {
-      final url = Uri.https(BuildFlags.baseURL, '/api/product/list', params);
+      final url = Uri.parse(
+        '${BuildFlags.baseURL}/api/product/list',
+      ).replace(queryParameters: params);
       final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.get(
@@ -50,7 +52,11 @@ class _ProductRepository implements ProductRepository {
         };
       }
 
-      return .success(body.map((product) => Product.fromJSON(product)).toList());
+      final products = (body as List)
+          .map((product) => Product.fromJSON(product as Map<String, dynamic>))
+          .toList();
+
+      return .success(products);
     } catch (e, stackTrace) {
       logger.e(
         "failed to list paginated products",

@@ -38,7 +38,7 @@ final class Product {
       name: json['name'],
       description: json['description'],
       imageURL: json['imageURL'],
-      price: json['price'],
+      price: (json['price'] as num).toDouble(),
       stock: json['stock'],
     );
   }

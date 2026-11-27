@@ -23,7 +23,12 @@ class LoginState with ChangeNotifier {
   final passwordNode = FocusNode();
 
   /// Attempts to log in the application with the given credentials.
-  Future<Result<void, AuthenticationError>> attemptLogin() async {
+  ///
+  /// [onSuccess] runs before [loading] is reset, so the button stays disabled
+  /// until the logged user is loaded.
+  Future<Result<void, AuthenticationError>> attemptLogin({
+    required Future<void> Function() onSuccess,
+  }) async {
     loading = true;
     notifyListeners();
 
@@ -33,10 +38,24 @@ class LoginState with ChangeNotifier {
     );
 
     try {
-      return await authenticationUseCase.attemptLogin(credentials);
+      final result = await authenticationUseCase.attemptLogin(credentials);
+      if (result is Success) {
+        await onSuccess();
+      }
+
+      return result;
     } finally {
       loading = false;
       notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    emailNode.dispose();
+    passwordNode.dispose();
+    super.dispose();
   }
 }

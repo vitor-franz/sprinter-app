@@ -26,10 +26,13 @@ class ProductsState with ChangeNotifier {
     notifyListeners();
 
     final response = await productUseCase.getPaginatedProducts(products.length);
-    if (response is Failure<List<Product>, ProductError>) {
-      error = response.error;
+    switch (response) {
+      case Success(:final value):
+        // Each call fetches the next page, so it's appended to what's loaded.
+        products = [...products, ...value];
+      case Failure(error: final failure):
+        error = failure;
     }
-    products = response as List<Product>;
 
     loading = false;
     notifyListeners();

@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/errors/authentication_error.dart';
+import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_divider.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_redirect_row.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/register/register_state.dart';
@@ -70,6 +71,8 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
 
                     DefaultTextField(
                       controller: state.nameController,
+                      focusNode: state.nameNode,
+                      textInputAction: .next,
                       label: l10n.name,
                       icon: Icons.person_outlined,
                     ),
@@ -78,6 +81,8 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
 
                     DefaultTextField(
                       controller: state.emailController,
+                      focusNode: state.emailNode,
+                      textInputAction: .next,
                       label: l10n.email,
                       icon: Icons.email_outlined,
                     ),
@@ -86,6 +91,8 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
 
                     DefaultTextField(
                       controller: state.passwordController,
+                      focusNode: state.passwordNode,
+                      textInputAction: .done,
                       label: l10n.password,
                       icon: Icons.lock_outlined,
                       isPassword: true,
@@ -94,8 +101,11 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
                     const SizedBox(height: 16),
 
                     DefaultButton(
+                      loading: state.loading,
                       callback: () async {
-                        final result = await state.attemptRegister();
+                        final result = await state.attemptRegister(
+                          onSuccess: context.read<AppState>().loadUser,
+                        );
 
                         if (!context.mounted) {
                           return;
@@ -111,7 +121,7 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
 
                         context.go(AppRoutes.home);
                       },
-                      text: l10n.loginAction,
+                      text: l10n.signUp,
                     ),
 
                     const SizedBox(height: 16),
@@ -122,7 +132,7 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
 
                     AuthenticationRedirectRow(
                       redirectToRegister: false,
-                      callback: () => context.push(AppRoutes.login),
+                      callback: () => context.go(AppRoutes.login),
                     ),
                   ],
                 );

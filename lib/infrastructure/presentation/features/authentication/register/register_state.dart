@@ -28,7 +28,12 @@ class RegisterState with ChangeNotifier {
   final passwordNode = FocusNode();
 
   /// Attempts to register the user with the given credentials
-  Future<Result<void, AuthenticationError>> attemptRegister() async {
+  ///
+  /// [onSuccess] runs before [loading] is reset, so the button stays disabled
+  /// until the logged user is loaded.
+  Future<Result<void, AuthenticationError>> attemptRegister({
+    required Future<void> Function() onSuccess,
+  }) async {
     loading = true;
     notifyListeners();
 
@@ -39,10 +44,26 @@ class RegisterState with ChangeNotifier {
     );
 
     try {
-      return await authenticationUseCase.attemptRegister(credentials);
+      final result = await authenticationUseCase.attemptRegister(credentials);
+      if (result is Success) {
+        await onSuccess();
+      }
+
+      return result;
     } finally {
       loading = false;
       notifyListeners();
     }
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    nameNode.dispose();
+    emailNode.dispose();
+    passwordNode.dispose();
+    super.dispose();
   }
 }

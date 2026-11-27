@@ -9,8 +9,8 @@ abstract class SettingsRepository {
   Future<Locale> getLanguage();
 
   /// Updates the theme preference.
-  Future<void> updateTheme(ThemeData theme);
+  Future<void> updateTheme(ThemeMode theme);
 
   /// Get the saved theme preference.
-  Future<ThemeData> getTheme();
+  Future<ThemeMode> getTheme();
 }

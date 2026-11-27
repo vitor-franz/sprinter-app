@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/errors/authentication_error.dart';
+import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_divider.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_redirect_row.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
@@ -71,6 +72,8 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     DefaultTextField(
                       controller: state.emailController,
+                      focusNode: state.emailNode,
+                      textInputAction: .next,
                       label: l10n.email,
                       icon: Icons.email_outlined,
                     ),
@@ -79,6 +82,8 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     DefaultTextField(
                       controller: state.passwordController,
+                      focusNode: state.passwordNode,
+                      textInputAction: .done,
                       label: l10n.password,
                       icon: Icons.lock_outlined,
                       isPassword: true,
@@ -91,8 +96,11 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
                     const SizedBox(height: 16),
 
                     DefaultButton(
+                      loading: state.loading,
                       callback: () async {
-                        final result = await state.attemptLogin();
+                        final result = await state.attemptLogin(
+                          onSuccess: context.read<AppState>().loadUser,
+                        );
 
                         if (!context.mounted) {
                           return;
@@ -119,7 +127,7 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     AuthenticationRedirectRow(
                       redirectToRegister: true,
-                      callback: () => context.push(AppRoutes.register),
+                      callback: () => context.go(AppRoutes.register),
                     ),
                   ],
                 );

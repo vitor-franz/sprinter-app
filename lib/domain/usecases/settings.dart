@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:sprinter/domain/entities/entity_settings.dart';
 
 /// Defines the interface for managing settings.
 abstract class SettingsUseCase {
@@ -10,8 +9,8 @@ abstract class SettingsUseCase {
   Future<Locale> getLanguage();
 
   /// Updates the theme preference.
-  Future<void> updateTheme(ThemeData theme);
+  Future<void> updateTheme(ThemeMode theme);
 
   /// Get the saved theme preference.
-  Future<ThemeData> getTheme();
+  Future<ThemeMode> getTheme();
 }

@@ -1,6 +1,4 @@
-import 'dart:ui';
-
-import 'package:flutter/src/material/theme_data.dart';
+import 'package:flutter/material.dart';
 import 'package:sprinter/domain/usecases/settings.dart';
 import 'package:sprinter/infrastructure/repositories/settings.dart';
 
@@ -24,12 +22,12 @@ class _SettingsUseCase implements SettingsUseCase {
   }
 
   @override
-  Future<ThemeData> getTheme() async {
+  Future<ThemeMode> getTheme() async {
     return await _repository.getTheme();
   }
 
   @override
-  Future<void> updateTheme(ThemeData theme) async {
+  Future<void> updateTheme(ThemeMode theme) async {
     return await _repository.updateTheme(theme);
   }
 }

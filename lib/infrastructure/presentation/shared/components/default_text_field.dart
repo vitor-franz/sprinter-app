@@ -7,12 +7,20 @@ class DefaultTextField extends StatefulWidget {
     required this.label,
     required this.icon,
     this.isPassword = false,
+    this.focusNode,
+    this.textInputAction,
   });
 
   final TextEditingController controller;
   final String label;
   final IconData icon;
   final bool isPassword;
+
+  /// Focus node of the field, owned by the screen state.
+  final FocusNode? focusNode;
+
+  /// Keyboard action button (e.g. [TextInputAction.next] moves to the next field).
+  final TextInputAction? textInputAction;
 
   @override
   State<DefaultTextField> createState() => _DefaultTextFieldState();
@@ -27,6 +35,8 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
 
     return TextFormField(
       controller: widget.controller,
+      focusNode: widget.focusNode,
+      textInputAction: widget.textInputAction,
       obscureText: widget.isPassword && _obscureText,
       decoration: InputDecoration(
         labelText: widget.label,

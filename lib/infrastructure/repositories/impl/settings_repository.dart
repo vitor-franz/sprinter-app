@@ -1,9 +1,8 @@
-import 'dart:ui';
-
-import 'package:flutter/src/material/theme_data.dart';
+import 'package:flutter/material.dart';
 import 'package:sprinter/infrastructure/repositories/settings.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
+import 'package:sprinter/l10n/app_localizations.dart';
 
 SettingsRepository newSettingsRepository(AppStorage storage) {
   return _SettingsRepository(storage);
@@ -17,23 +16,37 @@ class _SettingsRepository implements SettingsRepository {
   @override
   Future<Locale> getLanguage() async {
     final languageCode = await _storage.readString(StorageKeys.languageKey);
-    return Locale(languageCode ?? 'us');
+    if (languageCode != null) {
+      return Locale(languageCode);
+    }
+
+    // No saved preference: follow the device language when the app supports it.
+    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
+    final isSupported = AppLocalizations.supportedLocales.any(
+      (locale) => locale.languageCode == deviceLocale.languageCode,
+    );
+
+    return isSupported
+        ? Locale(deviceLocale.languageCode)
+        : const Locale('en');
   }
 
   @override
   Future<void> updateLanguage(Locale locale) async {
-    await _storage.writeString(key: StorageKeys.languageKey, value: '');
+    await _storage.writeString(
+      key: StorageKeys.languageKey,
+      value: locale.languageCode,
+    );
   }
 
   @override
-  Future<ThemeData> getTheme() async {
-    final theme = await _storage.readString(StorageKeys.languageKey);
-    return ThemeData();
+  Future<ThemeMode> getTheme() async {
+    final theme = await _storage.readString(StorageKeys.themeKey);
+    return ThemeMode.values.asNameMap()[theme] ?? ThemeMode.system;
   }
 
   @override
-  Future<void> updateTheme(ThemeData theme) {
-    // TODO: implement updateTheme
-    throw UnimplementedError();
+  Future<void> updateTheme(ThemeMode theme) async {
+    await _storage.writeString(key: StorageKeys.themeKey, value: theme.name);
   }
 }

@@ -1,18 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
+import 'package:sprinter/domain/entities/entity_settings.dart';
 import 'package:sprinter/domain/entities/entity_user.dart';
 import 'package:sprinter/domain/entities/errors/user_error.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
-import '../domain/entities/entity_settings.dart';
-
 /// Represents the application state.
 class AppState with ChangeNotifier {
-  /// Standard constructor.
-  AppState() {
-    _initialize();
-  }
-
   /// The user of the app.
   User? user;
 
@@ -25,15 +19,16 @@ class AppState with ChangeNotifier {
   /// Defines the loading state.
   var loading = false;
 
-  /// Initialize the app state.
-  Future<void> _initialize() async {
+  /// Loads the logged user from storage.
+  ///
+  /// Called before the app starts (to decide the initial route) and after a
+  /// successful login or register.
+  Future<void> loadUser() async {
     loading = true;
     notifyListeners();
 
     final result = await userUseCase.getUserInformation();
-    if (result is Success<User, UserError>) {
-      user = result.value;
-    }
+    user = result is Success<User, UserError> ? result.value : null;
 
     loading = false;
     notifyListeners();
