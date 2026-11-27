@@ -1,3 +1,5 @@
+// TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/entity_settings.dart';

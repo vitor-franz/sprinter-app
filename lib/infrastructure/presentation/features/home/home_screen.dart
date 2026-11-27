@@ -1,3 +1,5 @@
+// TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 
@@ -16,7 +18,7 @@ class HomeScreen extends StatelessWidget {
 }
 
 class _HomeScreenContent extends StatelessWidget {
-  const _HomeScreenContent({super.key});
+  const _HomeScreenContent();
 
   @override
   Widget build(BuildContext context) {

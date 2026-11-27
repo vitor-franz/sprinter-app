@@ -1,3 +1,5 @@
+// TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
+// ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_native_splash/flutter_native_splash.dart';
@@ -60,8 +62,12 @@ class SprinterApp extends StatelessWidget {
       routerConfig: router,
       localizationsDelegates: const [
         AppLocalizations.delegate,
+        // TODO: use GlobalMaterialLocalizations from package:material_ui.
+        // ignore: deprecated_member_use
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
+        // TODO: use GlobalCupertinoLocalizations from package:cupertino_ui.
+        // ignore: deprecated_member_use
         GlobalCupertinoLocalizations.delegate,
       ],
       supportedLocales: AppLocalizations.supportedLocales,
