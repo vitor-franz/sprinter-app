@@ -14,6 +14,7 @@ import 'package:sprinter/l10n/app_localizations.dart';
 /// );
 /// ```
 class ErrorModal extends StatelessWidget {
+  /// Standard constructor.
   const ErrorModal({
     super.key,
     required this.message,
@@ -22,9 +23,16 @@ class ErrorModal extends StatelessWidget {
     this.icon = Icons.warning_amber_rounded,
   });
 
+  /// Body text explaining what went wrong.
   final String message;
+
+  /// Label of the dismiss button; defaults to the localized "dismiss".
   final String? dismissLabel;
+
+  /// Called when the dismiss button is pressed; defaults to closing the modal.
   final VoidCallback? onDismiss;
+
+  /// Icon shown next to the headline.
   final IconData icon;
 
   @override

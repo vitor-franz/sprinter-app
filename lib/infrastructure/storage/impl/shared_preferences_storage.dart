@@ -2,6 +2,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'dart:convert';
 import '../storage.dart';
 
+/// Creates the plain [AppStorage], for non-sensitive preferences such as theme and language.
 AppStorage newSharedPreferencesStorage() {
   return _SharedPreferencesStorage();
 }

@@ -4,6 +4,7 @@ import 'package:sprinter/domain/entities/errors/user_error.dart';
 import 'package:sprinter/domain/usecases/user.dart';
 import 'package:sprinter/infrastructure/repositories/user.dart';
 
+/// Creates the [UserUseCase] backed by [userRepository].
 UserUseCase newUserUseCase(UserRepository userRepository) {
   return _UserUseCase(userRepository);
 }

@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
+/// A horizontal divider with an "or" label, separating alternative authentication options.
 class AuthenticationDivider extends StatelessWidget {
+  /// Standard constructor.
   const AuthenticationDivider({super.key});
 
   @override

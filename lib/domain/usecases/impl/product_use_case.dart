@@ -5,6 +5,7 @@ import 'package:sprinter/domain/usecases/product.dart';
 import '../../../infrastructure/repositories/product.dart';
 import '../../entities/errors/product_error.dart';
 
+/// Creates the [ProductUseCase] backed by [productRepository].
 ProductUseCase newProductUseCase(ProductRepository productRepository) {
   return _ProductUseCase(productRepository);
 }

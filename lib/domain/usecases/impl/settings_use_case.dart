@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart' show ThemeMode;
 import 'package:sprinter/domain/usecases/settings.dart';
 import 'package:sprinter/infrastructure/repositories/settings.dart';
 
+/// Creates the [SettingsUseCase] backed by [repository].
 SettingsUseCase newSettingsUseCase(SettingsRepository repository) {
   return _SettingsUseCase(repository);
 }

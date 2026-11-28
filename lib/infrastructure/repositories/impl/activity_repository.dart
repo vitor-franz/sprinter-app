@@ -12,6 +12,7 @@ import '../../../domain/entities/entity_error.dart';
 import '../../../logger.dart';
 import '../../storage/keys.dart';
 
+/// Creates the [ActivityRepository] that calls the activity API, authenticated with the token in [storage].
 ActivityRepository newActivityRepository(AppStorage storage) {
   return _ActivityRepository(storage);
 }

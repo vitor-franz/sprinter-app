@@ -3,7 +3,9 @@ import 'package:provider/provider.dart';
 
 import 'home_state.dart';
 
+/// The home screen, shown after the user is authenticated.
 class HomeScreen extends StatelessWidget {
+  /// Standard constructor.
   const HomeScreen({super.key});
 
   @override

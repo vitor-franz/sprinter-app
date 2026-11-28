@@ -4,6 +4,7 @@ import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
+/// Creates the [SettingsRepository] that keeps the app preferences in [storage].
 SettingsRepository newSettingsRepository(AppStorage storage) {
   return _SettingsRepository(storage);
 }

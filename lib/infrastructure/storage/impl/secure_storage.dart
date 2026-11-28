@@ -2,6 +2,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'dart:convert';
 import '../storage.dart';
 
+/// Creates the encrypted [AppStorage], for sensitive data such as tokens and user data.
 AppStorage newSecureStorage() {
   return _SecureStorage();
 }

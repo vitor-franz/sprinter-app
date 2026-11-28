@@ -4,6 +4,7 @@ import 'package:sprinter/domain/entities/errors/activity_error.dart';
 import 'package:sprinter/domain/usecases/activity.dart';
 import 'package:sprinter/infrastructure/repositories/activity.dart';
 
+/// Creates the [ActivityUseCase] backed by [repository].
 ActivityUseCase newActivityUseCase(ActivityRepository repository) {
   return _ActivityUseCase(repository);
 }

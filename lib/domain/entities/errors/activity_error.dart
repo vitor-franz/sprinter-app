@@ -11,6 +11,7 @@ enum ActivityError {
   /// The requested resource or user account could not be found
   notFoundError;
 
+  /// Translates this error into the user-facing message for the current locale.
   String translate(AppLocalizations l10n) => switch (this) {
     .internalServerError => l10n.internalServerError,
     .badRequestError => l10n.badRequestError,

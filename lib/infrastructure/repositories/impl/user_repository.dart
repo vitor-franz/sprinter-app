@@ -6,6 +6,7 @@ import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 import 'package:sprinter/logger.dart';
 
+/// Creates the [UserRepository] that reads the current user from [storage].
 UserRepository newUserRepository(AppStorage storage) {
   return _UserRepository(storage);
 }

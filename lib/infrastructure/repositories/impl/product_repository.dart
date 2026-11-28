@@ -12,6 +12,7 @@ import '../../../domain/entities/entity_result.dart';
 import '../../../domain/entities/errors/product_error.dart';
 import '../../../logger.dart';
 
+/// Creates the [ProductRepository] that calls the product API, authenticated with the token in [storage].
 ProductRepository newProductRepository(AppStorage storage) {
   return _ProductRepository(storage);
 }
