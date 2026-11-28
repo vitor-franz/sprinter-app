@@ -33,7 +33,11 @@ enum AuthenticationError {
   weakPasswordError,
 
   /// An account with this email address already exists
-  userAlreadyExistsError;
+  userAlreadyExistsError,
+
+  /// The account was created, but the session couldn't be started; the user
+  /// has to log in
+  accountCreatedLoginRequiredError;
 
   String translate(AppLocalizations l10n) => switch (this) {
     .internalServerError => l10n.internalServerError,
@@ -47,5 +51,6 @@ enum AuthenticationError {
     .invalidEmailError => l10n.invalidEmailError,
     .weakPasswordError => l10n.weakPasswordError,
     .userAlreadyExistsError => l10n.userAlreadyExistsError,
+    .accountCreatedLoginRequiredError => l10n.accountCreatedLoginRequiredError,
   };
 }

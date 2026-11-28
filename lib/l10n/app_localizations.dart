@@ -157,7 +157,7 @@ abstract class AppLocalizations {
   /// No description provided for @weakPasswordError.
   ///
   /// In en, this message translates to:
-  /// **'Your password is too weak. Use a mix of uppercase letters, lowercase letters, numbers, and special characters.'**
+  /// **'Your password must have 8 to 32 characters, including at least one number and one symbol (anything other than a letter, number or space, e.g. ! or _), and can\'t start or end with a space.'**
   String get weakPasswordError;
 
   /// No description provided for @userAlreadyExistsError.
@@ -165,6 +165,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'An account with this email address already exists. Try logging in instead, or use a different email to register.'**
   String get userAlreadyExistsError;
+
+  /// No description provided for @accountCreatedLoginRequiredError.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account was created. Log in to continue.'**
+  String get accountCreatedLoginRequiredError;
 
   /// No description provided for @outOfStockError.
   ///

@@ -22,14 +22,14 @@ final class User {
   /// Email of the user.
   final String email;
 
-  /// Username of the user profile.
-  final String username;
+  /// Username of the user profile, null until the user sets one.
+  final String? username;
 
-  /// Biography of the user profile.
-  final String biography;
+  /// Biography of the user profile, null until the user sets one.
+  final String? biography;
 
-  /// Profile picture of the user.
-  final String imageURL;
+  /// Profile picture of the user, null until the user sets one.
+  final String? imageURL;
 
   /// Returns a [User] from the given JSON.
   factory User.fromJSON(Map<String, dynamic> json) {

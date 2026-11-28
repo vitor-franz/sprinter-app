@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -46,11 +47,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get weakPasswordError =>
-      'Your password is too weak. Use a mix of uppercase letters, lowercase letters, numbers, and special characters.';
+      'Your password must have 8 to 32 characters, including at least one number and one symbol (anything other than a letter, number or space, e.g. ! or _), and can\'t start or end with a space.';
 
   @override
   String get userAlreadyExistsError =>
       'An account with this email address already exists. Try logging in instead, or use a different email to register.';
+
+  @override
+  String get accountCreatedLoginRequiredError =>
+      'Your account was created. Log in to continue.';
 
   @override
   String get outOfStockError =>

@@ -73,32 +73,72 @@ class _AuthenticationRepository implements AuthenticationRepository {
   Future<Result<void, AuthenticationError>> attemptRegister(
     UserCredentials credentials,
   ) async {
-    try {
-      final url = Uri.parse('${BuildFlags.baseURL}/auth/register');
-
-      final response = await http.post(
-        url,
+    final http.Response response;
+    switch (await sendRequest(
+      () => http.post(
+        Uri.parse('${BuildFlags.baseURL}/auth/register'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(credentials.toJSON()),
+      ),
+    )) {
+      case Failure(:final error):
+        return .failure(_toAuthenticationError(error));
+      case Success(:final value):
+        response = value;
+    }
+
+    final status = response.statusCode;
+    if (status != 200) {
+      logger.w('register failed with status $status');
+      return .failure(
+        status == 400 ? _toRegisterError(response) : .internalServerError,
       );
-      final body = jsonDecode(response.body);
+    }
 
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => Result.failure(.internalServerError),
-          'BAD_REQUEST' => Result.failure(.badRequestError),
-          'NOT_FOUND' => Result.failure(.notFoundError),
-          'INVALID_CREDENTIALS' => Result.failure(.invalidCredentialsError),
-          _ => Result.failure(.internalServerError),
-        };
-      }
-
-      return await _startSession(body['token'] as String);
+    String? token;
+    try {
+      token = jsonDecode(response.body)['token'] as String?;
     } catch (e, stackTrace) {
-      logger.e('failed to register', error: e, stackTrace: stackTrace);
-      return .failure(.internalServerError);
+      logger.e(
+        'failed to read register response: ${e.runtimeType}',
+        stackTrace: stackTrace,
+      );
+    }
+
+    if (token == null || token.isEmpty) {
+      await _clearSession();
+      return .failure(.accountCreatedLoginRequiredError);
+    }
+
+    final sessionResult = await _startSession(token);
+    if (sessionResult is Failure) {
+      return .failure(.accountCreatedLoginRequiredError);
+    }
+
+    return sessionResult;
+  }
+
+  /// Maps the backend's error code of a rejected register (status 400).
+  AuthenticationError _toRegisterError(http.Response response) {
+    try {
+      final errorResponse = ErrorResponse.fromJSON(
+        jsonDecode(response.body) as Map<String, dynamic>,
+      );
+
+      return switch (errorResponse.code) {
+        'EMAIL_TAKEN' => .userAlreadyExistsError,
+        'NAME_TOO_SHORT' => .nameIsTooShortError,
+        'NAME_TOO_LONG' => .nameIsTooLongError,
+        'INVALID_EMAIL' => .invalidEmailError,
+        'WEAK_PASSWORD' => .weakPasswordError,
+        _ => .internalServerError,
+      };
+    } catch (e, stackTrace) {
+      logger.e(
+        'failed to read register error: ${e.runtimeType}',
+        stackTrace: stackTrace,
+      );
+      return .internalServerError;
     }
   }
 

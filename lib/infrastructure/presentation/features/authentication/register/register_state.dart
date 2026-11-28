@@ -1,46 +1,70 @@
 import 'package:flutter/widgets.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/entity_user.dart';
+import 'package:sprinter/domain/entities/errors/authentication_error.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
-import '../../../../../domain/entities/errors/authentication_error.dart';
-
+/// Represents the state for the register screen.
 class RegisterState with ChangeNotifier {
-  /// Defines the loading state of Register Screen
-  var loading = false;
+  var _loading = false;
+  var _disposed = false;
 
-  /// Name field controller
+  /// Name field controller.
   final nameController = TextEditingController();
 
-  /// Email field controller
+  /// Email field controller.
   final emailController = TextEditingController();
 
-  /// Password field controller
+  /// Password field controller.
   final passwordController = TextEditingController();
 
-  /// Name field node
+  /// Name field node.
   final nameNode = FocusNode();
 
-  /// Email field node
+  /// Email field node.
   final emailNode = FocusNode();
 
-  /// Password field node
+  /// Password field node.
   final passwordNode = FocusNode();
 
-  /// Attempts to register the user with the given credentials
+  /// Whether a register request is running.
+  bool get loading => _loading;
+
+  /// The email as it was registered (trimmed), to fill in the login screen.
+  String get registeredEmail => emailController.text.trim();
+
+  @override
+  void dispose() {
+    _disposed = true;
+    nameController.dispose();
+    emailController.dispose();
+    passwordController.dispose();
+    nameNode.dispose();
+    emailNode.dispose();
+    passwordNode.dispose();
+    super.dispose();
+  }
+
+  void _notify() {
+    if (!_disposed) {
+      notifyListeners();
+    }
+  }
+
+  /// Attempts to register the user with the given credentials.
   ///
   /// [onSuccess] runs before [loading] is reset, so the button stays disabled
   /// until the logged user is loaded.
   Future<Result<void, AuthenticationError>> attemptRegister({
     required Future<void> Function() onSuccess,
   }) async {
-    loading = true;
-    notifyListeners();
+    _loading = true;
+    _notify();
 
     final credentials = UserCredentials(
-      name: nameController.text.trim(),
-      email: emailController.text.trim(),
-      password: passwordController.text.trim(),
+      name: nameController.text,
+      email: emailController.text,
+      password: passwordController.text,
     );
 
     try {
@@ -51,19 +75,8 @@ class RegisterState with ChangeNotifier {
 
       return result;
     } finally {
-      loading = false;
-      notifyListeners();
+      _loading = false;
+      _notify();
     }
-  }
-
-  @override
-  void dispose() {
-    nameController.dispose();
-    emailController.dispose();
-    passwordController.dispose();
-    nameNode.dispose();
-    emailNode.dispose();
-    passwordNode.dispose();
-    super.dispose();
   }
 }

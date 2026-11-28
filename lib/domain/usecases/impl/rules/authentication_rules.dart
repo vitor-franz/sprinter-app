@@ -27,8 +27,14 @@ class AuthenticationRules {
   }
 
   static Result<void, AuthenticationError> _validatePassword(String password) {
+    if (password != password.trim()) {
+      return Result.failure(.weakPasswordError);
+    }
+
     final hasNumber = password.contains(RegExp(r'\d'));
-    final hasSpecial = password.contains(RegExp(r'[!@#$%^&*(),.?":{}|<>]'));
+    final hasSpecial = password.contains(
+      RegExp(r'[^\p{L}\p{N}\s]', unicode: true),
+    );
     final validLength = password.length >= 8 && password.length <= 32;
 
     if (validLength && hasNumber && hasSpecial) {

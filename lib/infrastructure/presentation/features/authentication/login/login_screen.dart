@@ -17,12 +17,16 @@ import 'login_state.dart';
 /// Screen where the user logs in with email and password.
 class LoginScreen extends StatelessWidget {
   /// Standard constructor.
-  const LoginScreen({super.key});
+  const LoginScreen({super.key, this.initialEmail});
+
+  /// Email to fill in when the screen opens (e.g. right after an account was
+  /// created without a session).
+  final String? initialEmail;
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => LoginState(),
+      create: (_) => LoginState(initialEmail: initialEmail),
       child: const _LoginScreen(),
     );
   }

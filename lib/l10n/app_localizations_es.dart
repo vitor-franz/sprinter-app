@@ -1,5 +1,6 @@
 // ignore: unused_import
 import 'package:intl/intl.dart' as intl;
+
 import 'app_localizations.dart';
 
 // ignore_for_file: type=lint
@@ -46,11 +47,15 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get weakPasswordError =>
-      'Tu contraseña es muy débil. Usa una combinación de letras mayúsculas, minúsculas, números y caracteres especiales.';
+      'Tu contraseña debe tener de 8 a 32 caracteres, con al menos un número y un símbolo (cualquier carácter que no sea letra, número o espacio, p. ej. ! o _), y no puede empezar ni terminar con un espacio.';
 
   @override
   String get userAlreadyExistsError =>
       'Ya existe una cuenta con este correo electrónico. Intenta iniciar sesión en su lugar o usa un correo diferente para registrarte.';
+
+  @override
+  String get accountCreatedLoginRequiredError =>
+      'Tu cuenta fue creada. Inicia sesión para continuar.';
 
   @override
   String get outOfStockError =>

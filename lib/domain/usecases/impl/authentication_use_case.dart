@@ -34,11 +34,18 @@ class _AuthenticationUseCase implements AuthenticationUseCase {
   Future<Result<void, AuthenticationError>> attemptRegister(
     UserCredentials credentials,
   ) async {
-    final validCredentials = AuthenticationRules.validateRegister(credentials);
+    final trimmedCredentials = credentials.copyWith(
+      name: credentials.name?.trim(),
+      email: credentials.email.trim(),
+    );
+
+    final validCredentials = AuthenticationRules.validateRegister(
+      trimmedCredentials,
+    );
     if (validCredentials is Failure) {
       return validCredentials;
     }
 
-    return await _authenticationRepository.attemptRegister(credentials);
+    return await _authenticationRepository.attemptRegister(trimmedCredentials);
   }
 }
