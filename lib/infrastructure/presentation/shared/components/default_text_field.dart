@@ -2,7 +2,9 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+/// Text field with the app's default style, optionally for passwords.
 class DefaultTextField extends StatefulWidget {
+  /// Standard constructor.
   const DefaultTextField({
     super.key,
     required this.controller,
@@ -11,11 +13,20 @@ class DefaultTextField extends StatefulWidget {
     this.isPassword = false,
     this.focusNode,
     this.textInputAction,
+    this.autofillHints,
+    this.onSubmitted,
   });
 
+  /// Controller of the field's text, owned by the screen state.
   final TextEditingController controller;
+
+  /// Label shown inside the field.
   final String label;
+
+  /// Icon shown at the start of the field.
   final IconData icon;
+
+  /// When true, the text is hidden and a show/hide toggle is shown.
   final bool isPassword;
 
   /// Focus node of the field, owned by the screen state.
@@ -23,6 +34,12 @@ class DefaultTextField extends StatefulWidget {
 
   /// Keyboard action button (e.g. [TextInputAction.next] moves to the next field).
   final TextInputAction? textInputAction;
+
+  /// Hints for the phone's password manager (e.g. [AutofillHints.password]).
+  final Iterable<String>? autofillHints;
+
+  /// Called when the user presses the keyboard action button.
+  final ValueChanged<String>? onSubmitted;
 
   @override
   State<DefaultTextField> createState() => _DefaultTextFieldState();
@@ -38,6 +55,8 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
     return TextFormField(
       controller: widget.controller,
       focusNode: widget.focusNode,
+      autofillHints: widget.autofillHints,
+      onFieldSubmitted: widget.onSubmitted,
       textInputAction: widget.textInputAction,
       obscureText: widget.isPassword && _obscureText,
       decoration: InputDecoration(

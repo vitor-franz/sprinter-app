@@ -4,6 +4,7 @@ import 'package:sprinter/domain/entities/entity_user.dart';
 
 import '../../../entities/errors/authentication_error.dart';
 
+/// Business rules for authentication input.
 class AuthenticationRules {
   static Result<void, AuthenticationError> _validateName(String name) {
     if (name.length < 3) {
@@ -37,21 +38,7 @@ class AuthenticationRules {
     return Result.failure(.weakPasswordError);
   }
 
-  static Result<void, AuthenticationError> validateLogin(
-    UserCredentials credentials,
-  ) {
-    final emailResult = _validateEmail(credentials.email);
-    if (emailResult is Failure) {
-      return emailResult;
-    }
-
-    if (credentials.password.isEmpty) {
-      return Result.failure(.invalidCredentialsError);
-    }
-
-    return Result.success(null);
-  }
-
+  /// Validates the name, email and password strength of a new account.
   static Result<void, AuthenticationError> validateRegister(
     UserCredentials credentials,
   ) {

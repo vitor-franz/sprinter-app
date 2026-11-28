@@ -3,15 +3,24 @@
 import 'package:flutter/material.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
+/// Row with a question and a link to switch between login and register.
 class AuthenticationRedirectRow extends StatelessWidget {
+  /// Standard constructor.
   const AuthenticationRedirectRow({
     super.key,
     required this.redirectToRegister,
     required this.callback,
+    this.enabled = true,
   });
 
+  /// When true, the row links to register; otherwise to login.
   final bool redirectToRegister;
+
+  /// Called when the link is tapped.
   final VoidCallback callback;
+
+  /// When false, the link can't be tapped (e.g. while a request is running).
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +38,7 @@ class AuthenticationRedirectRow extends StatelessWidget {
           ),
         ),
         TextButton(
-          onPressed: () => callback(),
+          onPressed: enabled ? callback : null,
           style: TextButton.styleFrom(
             foregroundColor: colorScheme.primary,
             padding: const EdgeInsets.only(left: 4),

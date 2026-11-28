@@ -1,4 +1,3 @@
-import 'dart:async';
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
@@ -6,6 +5,7 @@ import 'package:sprinter/build_flags.dart';
 import 'package:sprinter/domain/entities/entity_error.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/entity_user.dart';
+import 'package:sprinter/infrastructure/network/send_request.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 
@@ -13,6 +13,7 @@ import '../../../domain/entities/errors/authentication_error.dart';
 import '../../../logger.dart';
 import '../authentication.dart';
 
+/// Creates the [AuthenticationRepository] that saves the session in [storage].
 AuthenticationRepository newAuthenticationRepository(AppStorage storage) {
   return _AuthenticationRepository(storage);
 }
@@ -26,81 +27,46 @@ class _AuthenticationRepository implements AuthenticationRepository {
   Future<Result<void, AuthenticationError>> attemptLogin(
     UserCredentials credentials,
   ) async {
-    try {
-      final url = Uri.parse('${BuildFlags.baseURL}/auth/login');
-
-      final response = await http.post(
-        url,
+    final http.Response response;
+    switch (await sendRequest(
+      () => http.post(
+        Uri.parse('${BuildFlags.baseURL}/auth/login'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(credentials.toJSON()),
-      );
-      final body = jsonDecode(response.body);
-
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => .failure(.internalServerError),
-          'BAD_REQUEST' => .failure(.badRequestError),
-          'NOT_FOUND' => .failure(.notFoundError),
-          'INVALID_CREDENTIALS' => .failure(.invalidCredentialsError),
-          _ => .failure(.internalServerError),
-        };
-      }
-
-      await _storage.writeString(
-        key: StorageKeys.authToken,
-        value: body['token'],
-      );
-
-      final userResult = await _getUserFromToken();
-      if (userResult is Failure) {
-        await _clearSession();
-        return userResult;
-      }
-
-      return .success(null);
-    } catch (e, stackTrace) {
-      logger.e("failed to login", error: e, stackTrace: stackTrace);
-      return .failure(.internalServerError);
+      ),
+    )) {
+      case Failure(:final error):
+        return .failure(_toAuthenticationError(error));
+      case Success(:final value):
+        response = value;
     }
-  }
 
-  Future<Result<void, AuthenticationError>> _getUserFromToken() async {
-    try {
-      final url = Uri.parse('${BuildFlags.baseURL}/auth/me');
-      final token = await _storage.readString(StorageKeys.authToken);
+    final status = response.statusCode;
+    if (status != 200) {
+      logger.w('login failed with status $status');
 
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      final rejected = status >= 400 && status < 500 && status != 429;
+      return .failure(
+        rejected ? .invalidCredentialsError : .internalServerError,
       );
-      final body = jsonDecode(response.body);
+    }
 
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => .failure(.internalServerError),
-          'BAD_REQUEST' => .failure(.badRequestError),
-          'NOT_FOUND' => .failure(.notFoundError),
-          _ => .failure(.internalServerError),
-        };
-      }
-
-      await _storage.writeJSON(key: StorageKeys.currentUser, value: body);
-      return .success(null);
+    String? token;
+    try {
+      token = jsonDecode(response.body)['token'] as String?;
     } catch (e, stackTrace) {
       logger.e(
-        "failed to get user from token",
-        error: e,
+        'failed to read login response: ${e.runtimeType}',
         stackTrace: stackTrace,
       );
+    }
+
+    if (token == null || token.isEmpty) {
+      await _clearSession();
       return .failure(.internalServerError);
     }
+
+    return await _startSession(token);
   }
 
   @override
@@ -129,20 +95,56 @@ class _AuthenticationRepository implements AuthenticationRepository {
         };
       }
 
-      await _storage.writeString(
-        key: StorageKeys.authToken,
-        value: body['token'],
+      return await _startSession(body['token'] as String);
+    } catch (e, stackTrace) {
+      logger.e('failed to register', error: e, stackTrace: stackTrace);
+      return .failure(.internalServerError);
+    }
+  }
+
+  /// Loads the user for [token] and only then saves the session. Any failure
+  /// clears the stored session, so a leftover one can't survive a failed login.
+  Future<Result<void, AuthenticationError>> _startSession(String token) async {
+    final http.Response response;
+    switch (await sendRequest(
+      () => http.get(
+        Uri.parse('${BuildFlags.baseURL}/auth/me'),
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': 'Bearer $token',
+        },
+      ),
+    )) {
+      case Failure(:final error):
+        await _clearSession();
+        return .failure(_toAuthenticationError(error));
+      case Success(:final value):
+        response = value;
+    }
+
+    if (response.statusCode != 200) {
+      await _clearSession();
+      return .failure(.internalServerError);
+    }
+
+    try {
+      final user = User.fromJSON(
+        jsonDecode(response.body) as Map<String, dynamic>,
       );
 
-      final userResult = await _getUserFromToken();
-      if (userResult is Failure) {
-        await _clearSession();
-        return userResult;
-      }
+      await _storage.writeString(key: StorageKeys.authToken, value: token);
+      await _storage.writeJSON(
+        key: StorageKeys.currentUser,
+        value: user.toJSON(),
+      );
 
       return .success(null);
     } catch (e, stackTrace) {
-      logger.e("failed to register", error: e, stackTrace: stackTrace);
+      logger.e(
+        'failed to start session: ${e.runtimeType}',
+        stackTrace: stackTrace,
+      );
+      await _clearSession();
       return .failure(.internalServerError);
     }
   }
@@ -150,7 +152,19 @@ class _AuthenticationRepository implements AuthenticationRepository {
   /// Removes the stored token and user, so a half-finished login doesn't
   /// leave a token from one account next to the user of another.
   Future<void> _clearSession() async {
-    await _storage.deleteString(StorageKeys.authToken);
-    await _storage.deleteString(StorageKeys.currentUser);
+    for (final key in [StorageKeys.authToken, StorageKeys.currentUser]) {
+      try {
+        await _storage.deleteString(key);
+      } catch (e, stackTrace) {
+        logger.e('failed to delete $key', error: e, stackTrace: stackTrace);
+      }
+    }
+  }
+
+  AuthenticationError _toAuthenticationError(RequestError error) {
+    return switch (error) {
+      .noConnection => .noConnectionError,
+      .unexpected => .internalServerError,
+    };
   }
 }

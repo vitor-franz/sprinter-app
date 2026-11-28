@@ -2,6 +2,7 @@
   "internalServerError": "Algo salió mal de nuestro lado. Por favor, inténtalo de nuevo más tarde o contacta al soporte si el problema persiste.",
   "badRequestError": "La solicitud está mal formada o contiene datos inválidos. Por favor, verifica tu entrada e inténtalo de nuevo.",
   "notFoundError": "El recurso solicitado no pudo encontrarse. Puede que haya sido eliminado o que nunca haya existido.",
+  "noConnectionError": "Sin conexión a internet. Verifica tu conexión e inténtalo de nuevo.",
   "invalidCredentialsError": "El correo electrónico o la contraseña que ingresaste son incorrectos. Verifícalos e inténtalo de nuevo.",
   "nameIsTooShortError": "El nombre ingresado es muy corto. Por favor, usa al menos el número mínimo de caracteres requeridos.",
   "nameIsTooLongError": "El nombre ingresado supera la longitud máxima permitida. Por favor, acórtalo e inténtalo de nuevo.",

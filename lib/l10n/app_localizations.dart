@@ -118,6 +118,12 @@ abstract class AppLocalizations {
   /// **'The requested resource could not be found. It may have been deleted or never existed.'**
   String get notFoundError;
 
+  /// No description provided for @noConnectionError.
+  ///
+  /// In en, this message translates to:
+  /// **'No internet connection. Check your connection and try again.'**
+  String get noConnectionError;
+
   /// No description provided for @invalidCredentialsError.
   ///
   /// In en, this message translates to:

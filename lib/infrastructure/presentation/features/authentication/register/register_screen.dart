@@ -98,6 +98,7 @@ class _RegisterScreenContentState extends State<_RegisterScreenContent> {
                       label: l10n.password,
                       icon: Icons.lock_outlined,
                       isPassword: true,
+                      autofillHints: const [AutofillHints.newPassword],
                     ),
 
                     const SizedBox(height: 16),

@@ -2,19 +2,28 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
 
+/// Full-width button with the app's default style.
 class DefaultButton extends StatelessWidget {
+  /// Standard constructor.
   const DefaultButton({
     super.key,
     required this.callback,
     required this.text,
     this.loading = false,
+    this.enabled = true,
   });
 
+  /// Called when the button is pressed.
   final VoidCallback callback;
+
+  /// Label of the button.
   final String text;
 
   /// When true, the button is disabled and shows a spinner instead of [text].
   final bool loading;
+
+  /// When false, the button is disabled and shown dimmed.
+  final bool enabled;
 
   @override
   Widget build(BuildContext context) {
@@ -23,13 +32,16 @@ class DefaultButton extends StatelessWidget {
     return SizedBox(
       width: double.infinity,
       child: ElevatedButton(
-        onPressed: loading ? null : callback,
+        onPressed: loading || !enabled ? null : callback,
         style: ElevatedButton.styleFrom(
           backgroundColor: colorScheme.primary,
           foregroundColor: colorScheme.onPrimary,
-          // Keep the enabled look while loading; the spinner shows the state.
-          disabledBackgroundColor: colorScheme.primary,
-          disabledForegroundColor: colorScheme.onPrimary,
+          disabledBackgroundColor: loading
+              ? colorScheme.primary
+              : colorScheme.primary.withValues(alpha: 0.4),
+          disabledForegroundColor: loading
+              ? colorScheme.onPrimary
+              : colorScheme.onPrimary.withValues(alpha: 0.7),
           padding: const EdgeInsets.symmetric(vertical: 14),
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(12),

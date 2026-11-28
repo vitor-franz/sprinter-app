@@ -21,6 +21,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'The requested resource could not be found. It may have been deleted or never existed.';
 
   @override
+  String get noConnectionError =>
+      'No internet connection. Check your connection and try again.';
+
+  @override
   String get invalidCredentialsError =>
       'The email or password you entered is incorrect. Please double-check and try again.';
 

@@ -14,6 +14,9 @@ enum AuthenticationError {
   /// The provided credentials do not match the account
   invalidCredentialsError,
 
+  /// The request couldn't reach the server (no network or timeout)
+  noConnectionError,
+
   /// The provided name is too short
   nameIsTooShortError,
 
@@ -37,6 +40,7 @@ enum AuthenticationError {
     .badRequestError => l10n.badRequestError,
     .notFoundError => l10n.notFoundError,
     .invalidCredentialsError => l10n.invalidCredentialsError,
+    .noConnectionError => l10n.noConnectionError,
     .nameIsTooShortError => l10n.nameIsTooShortError,
     .nameIsTooLongError => l10n.nameIsTooLongError,
     .biographyIsTooLongError => l10n.biographyIsTooLongError,

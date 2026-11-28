@@ -75,8 +75,21 @@ final class UserCredentials {
   /// Password of the user.
   final String password;
 
+  /// Returns a copy of these [UserCredentials] with the given fields replaced.
+  UserCredentials copyWith({String? name, String? email, String? password}) {
+    return UserCredentials(
+      name: name ?? this.name,
+      email: email ?? this.email,
+      password: password ?? this.password,
+    );
+  }
+
   /// Returns JSON from [UserCredentials].
   Map<String, dynamic> toJSON() {
-    return {'name': name, 'email': email, 'password': password};
+    return {
+      if (name != null) 'name': name,
+      'email': email,
+      'password': password,
+    };
   }
 }

@@ -21,6 +21,10 @@ class AppLocalizationsPt extends AppLocalizations {
       'O recurso solicitado não pôde ser encontrado. Ele pode ter sido excluído ou nunca existiu.';
 
   @override
+  String get noConnectionError =>
+      'Sem conexão com a internet. Verifique sua conexão e tente novamente.';
+
+  @override
   String get invalidCredentialsError =>
       'O e-mail ou senha informados estão incorretos. Verifique e tente novamente.';
 

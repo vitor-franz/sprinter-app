@@ -1,10 +1,10 @@
 // TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/entities/errors/authentication_error.dart';
 import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_divider.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/authentication_redirect_row.dart';
@@ -16,26 +16,50 @@ import 'package:sprinter/l10n/app_localizations.dart';
 
 import 'login_state.dart';
 
+/// Screen where the user logs in with email and password.
 class LoginScreen extends StatelessWidget {
+  /// Standard constructor.
   const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => LoginState(),
-      child: const _LoginScreenContent(),
+      child: const _LoginScreen(),
     );
   }
 }
 
-class _LoginScreenContent extends StatefulWidget {
-  const _LoginScreenContent();
+class _LoginScreen extends StatelessWidget {
+  const _LoginScreen();
 
-  @override
-  State<_LoginScreenContent> createState() => _LoginScreenContentState();
-}
+  /// Shared by the Log In button and the keyboard's Done key.
+  Future<void> _submit(
+    BuildContext context,
+    LoginState state,
+    AppLocalizations l10n,
+  ) async {
+    if (state.loading || !state.canSubmit) {
+      return;
+    }
 
-class _LoginScreenContentState extends State<_LoginScreenContent> {
+    final result = await state.attemptLogin(
+      onSuccess: context.read<AppState>().loadUser,
+    );
+
+    if (!context.mounted) {
+      return;
+    }
+
+    if (result case Failure(:final error)) {
+      showErrorModal(context, message: error.translate(l10n));
+      return;
+    }
+
+    TextInput.finishAutofillContext();
+    context.go(AppRoutes.home);
+  }
+
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
@@ -72,23 +96,32 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     const SizedBox(height: 24),
 
-                    DefaultTextField(
-                      controller: state.emailController,
-                      focusNode: state.emailNode,
-                      textInputAction: .next,
-                      label: l10n.email,
-                      icon: Icons.email_outlined,
-                    ),
+                    AutofillGroup(
+                      child: Column(
+                        children: [
+                          DefaultTextField(
+                            controller: state.emailController,
+                            focusNode: state.emailNode,
+                            textInputAction: .next,
+                            label: l10n.email,
+                            icon: Icons.email_outlined,
+                            autofillHints: const [AutofillHints.email],
+                          ),
 
-                    const SizedBox(height: 8),
+                          const SizedBox(height: 8),
 
-                    DefaultTextField(
-                      controller: state.passwordController,
-                      focusNode: state.passwordNode,
-                      textInputAction: .done,
-                      label: l10n.password,
-                      icon: Icons.lock_outlined,
-                      isPassword: true,
+                          DefaultTextField(
+                            controller: state.passwordController,
+                            focusNode: state.passwordNode,
+                            textInputAction: .done,
+                            label: l10n.password,
+                            icon: Icons.lock_outlined,
+                            isPassword: true,
+                            autofillHints: const [AutofillHints.password],
+                            onSubmitted: (_) => _submit(context, state, l10n),
+                          ),
+                        ],
+                      ),
                     ),
 
                     const SizedBox(height: 16),
@@ -99,25 +132,8 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     DefaultButton(
                       loading: state.loading,
-                      callback: () async {
-                        final result = await state.attemptLogin(
-                          onSuccess: context.read<AppState>().loadUser,
-                        );
-
-                        if (!context.mounted) {
-                          return;
-                        }
-
-                        if (result is Failure<void, AuthenticationError>) {
-                          showErrorModal(
-                            context,
-                            message: result.error.translate(l10n),
-                          );
-                          return;
-                        }
-
-                        context.go(AppRoutes.home);
-                      },
+                      enabled: state.canSubmit,
+                      callback: () => _submit(context, state, l10n),
                       text: l10n.loginAction,
                     ),
 
@@ -129,6 +145,7 @@ class _LoginScreenContentState extends State<_LoginScreenContent> {
 
                     AuthenticationRedirectRow(
                       redirectToRegister: true,
+                      enabled: !state.loading,
                       callback: () => context.go(AppRoutes.register),
                     ),
                   ],

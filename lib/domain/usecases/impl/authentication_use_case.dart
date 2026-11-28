@@ -6,6 +6,7 @@ import 'package:sprinter/domain/usecases/impl/rules/authentication_rules.dart';
 import '../../../infrastructure/repositories/authentication.dart';
 import '../../entities/errors/authentication_error.dart';
 
+/// Creates the [AuthenticationUseCase] backed by [authenticationRepository].
 AuthenticationUseCase newAuthenticationUseCase(
   AuthenticationRepository authenticationRepository,
 ) {
@@ -21,12 +22,12 @@ class _AuthenticationUseCase implements AuthenticationUseCase {
   Future<Result<void, AuthenticationError>> attemptLogin(
     UserCredentials credentials,
   ) async {
-    final validCredentials = AuthenticationRules.validateLogin(credentials);
-    if (validCredentials is Failure) {
-      return validCredentials;
-    }
+    final trimmedCredentials = credentials.copyWith(
+      email: credentials.email.trim(),
+      password: credentials.password.trim(),
+    );
 
-    return await _authenticationRepository.attemptLogin(credentials);
+    return await _authenticationRepository.attemptLogin(trimmedCredentials);
   }
 
   @override
