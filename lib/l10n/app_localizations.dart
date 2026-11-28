@@ -214,12 +214,6 @@ abstract class AppLocalizations {
   /// **'Log In'**
   String get loginAction;
 
-  /// No description provided for @forgotYourPassword.
-  ///
-  /// In en, this message translates to:
-  /// **'Forgot your password?'**
-  String get forgotYourPassword;
-
   /// No description provided for @or.
   ///
   /// In en, this message translates to:

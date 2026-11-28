@@ -82,9 +82,6 @@ class AppLocalizationsEs extends AppLocalizations {
   String get loginAction => 'Acceso';
 
   @override
-  String get forgotYourPassword => '¿Olvidaste tu contraseña?';
-
-  @override
   String get or => 'o';
 
   @override

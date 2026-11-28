@@ -128,10 +128,6 @@ class _LoginScreen extends StatelessWidget {
 
                     const SizedBox(height: 16),
 
-                    _ForgotYourPassword(),
-
-                    const SizedBox(height: 16),
-
                     DefaultButton(
                       loading: state.loading,
                       enabled: state.canSubmit,
@@ -155,34 +151,6 @@ class _LoginScreen extends StatelessWidget {
               },
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _ForgotYourPassword extends StatelessWidget {
-  const _ForgotYourPassword();
-
-  @override
-  Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-    final l10n = AppLocalizations.of(context);
-
-    return SizedBox(
-      width: double.infinity,
-      child: TextButton(
-        onPressed: () {},
-        style: TextButton.styleFrom(
-          foregroundColor: colorScheme.primary,
-          padding: EdgeInsets.zero,
-          minimumSize: Size.zero,
-          tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-          alignment: Alignment.centerRight,
-        ),
-        child: Text(
-          l10n!.forgotYourPassword,
-          style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
         ),
       ),
     );

@@ -82,9 +82,6 @@ class AppLocalizationsPt extends AppLocalizations {
   String get loginAction => 'Entrar';
 
   @override
-  String get forgotYourPassword => 'Esqueceu sua senha?';
-
-  @override
   String get or => 'ou';
 
   @override
