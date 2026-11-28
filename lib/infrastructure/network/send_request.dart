@@ -24,11 +24,14 @@ Future<Result<http.Response, RequestError>> sendRequest(
   } on TlsException catch (e, stackTrace) {
     logger.e('failed to send request', error: e, stackTrace: stackTrace);
     return .failure(.unexpected);
-  } on SocketException {
+  } on SocketException catch (e) {
+    logger.w('request failed: no connection', error: e);
     return .failure(.noConnection);
-  } on http.ClientException {
+  } on http.ClientException catch (e) {
+    logger.w('request failed: no connection', error: e);
     return .failure(.noConnection);
   } on TimeoutException {
+    logger.w('request timed out after 15 s');
     return .failure(.noConnection);
   } catch (e, stackTrace) {
     logger.e('failed to send request', error: e, stackTrace: stackTrace);

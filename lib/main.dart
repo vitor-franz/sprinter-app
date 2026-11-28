@@ -2,15 +2,25 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
+import 'package:sprinter/build_flags.dart';
 import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
+import 'package:sprinter/logger.dart';
 
 Future<void> main() async {
   // Initializes widget binding before running the app
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Without baseURL every request fails as "no connection".
+  if (BuildFlags.baseURL.isEmpty) {
+    logger.w(
+      'baseURL is not set; requests will fail. Run with '
+      '--dart-define=baseURL=http://<host>:<port>',
+    );
+  }
 
   // Add native splash screen
   FlutterNativeSplash.preserve(widgetsBinding: WidgetsBinding.instance);
