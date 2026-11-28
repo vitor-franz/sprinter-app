@@ -30,7 +30,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
     final http.Response response;
     switch (await sendRequest(
       () => http.post(
-        Uri.parse('${BuildFlags.baseURL}/auth/login'),
+        Uri.parse('${BuildFlags.baseURL}/api/auth/login'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(credentials.toJSON()),
       ),
@@ -76,7 +76,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
     final http.Response response;
     switch (await sendRequest(
       () => http.post(
-        Uri.parse('${BuildFlags.baseURL}/auth/register'),
+        Uri.parse('${BuildFlags.baseURL}/api/auth/register'),
         headers: {'Content-Type': 'application/json'},
         body: jsonEncode(credentials.toJSON()),
       ),
@@ -126,9 +126,9 @@ class _AuthenticationRepository implements AuthenticationRepository {
       );
 
       return switch (errorResponse.code) {
-        'EMAIL_TAKEN' => .userAlreadyExistsError,
-        'NAME_TOO_SHORT' => .nameIsTooShortError,
-        'NAME_TOO_LONG' => .nameIsTooLongError,
+        'USER_ALREADY_EXISTS' => .userAlreadyExistsError,
+        'NAME_IS_TOO_SHORT' => .nameIsTooShortError,
+        'NAME_IS_TOO_LONG' => .nameIsTooLongError,
         'INVALID_EMAIL' => .invalidEmailError,
         'WEAK_PASSWORD' => .weakPasswordError,
         _ => .internalServerError,
@@ -148,7 +148,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
     final http.Response response;
     switch (await sendRequest(
       () => http.get(
-        Uri.parse('${BuildFlags.baseURL}/auth/me'),
+        Uri.parse('${BuildFlags.baseURL}/api/auth/me'),
         headers: {
           'Content-Type': 'application/json',
           'Authorization': 'Bearer $token',
