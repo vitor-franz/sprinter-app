@@ -1,121 +1,92 @@
 # Sprinter App
 
-Sprinter is the Flutter mobile client for the Sprinter project. It provides the user interface, talks to the Sprinter API, validates user input on the client, stores authentication data securely, and reports runtime issues through Sentry.
+Sprinter is a social fitness platform for people who run, ride, walk or do any other outdoor activity.
+The goal is to make it easy to record each session, understand how your performance evolves over time
+and share your activities with other people.
 
-Backend repository: [Gsdagustavo/sprinter-api](https://github.com/Gsdagustavo/sprinter-api)
+The platform is built around a few core ideas:
 
-## Current App Surface
+- **Activity tracking:** start an activity, record it while you move and save it when you finish.
+- **Performance insights:** follow your progress across sessions instead of looking at each one in isolation.
+- **Sharing:** show your activities to others and keep up with theirs.
 
-- Email/password login screen with shared authentication components.
-- Authentication domain layer with rules, use cases, repository interfaces, and API-backed infrastructure.
-- HTTP helpers that read the API base URL from Dart build flags and wrap requests with Sentry tracing.
-- Secure token storage through `flutter_secure_storage`.
-- Routing through `go_router`.
-- Screen state through `provider` and `ChangeNotifier`.
-- Generated localization setup for English, Portuguese, and Spanish ARB files.
-- Light and dark theme definitions, with the app currently forced to light mode.
+This repository is the **Flutter Android client**. It is the part of Sprinter that users interact with:
+it provides the screens, validates input before sending it, keeps the user signed in between sessions and
+remembers preferences such as language and theme. The app is available in English, Portuguese and Spanish.
 
-## Tech Stack
+## Backend
 
-- Flutter and Dart
-- Material UI
-- `go_router` for navigation
-- `provider` for presentation state
-- `http` for API requests
-- `sentry_flutter` for error monitoring and HTTP instrumentation
-- `flutter_secure_storage` for persisted auth data
-- `flutter_localizations` and generated ARB localizations
+All of the platform's data — accounts, authentication and activities — is handled by the Sprinter API,
+which lives in its own repository:
 
-## Project Structure
+**[Gsdagustavo/sprinter-api](https://github.com/Gsdagustavo/sprinter-api)**
 
-```text
-lib/
-  build_flags.dart                         # --dart-define values
-  main.dart                                # app bootstrap, Sentry, router, theme
-  domain/
-    entities/                              # core domain models and result types
-    errors/                                # domain error enums and localization helpers
-    rules/                                 # client-side business validation rules
-    usecases/                              # business logic contracts and implementations
-  infrastructure/
-    repositories/                          # API repositories and web services
-    presentation/                          # routes, theme, screens, shared widgets
-  l10n/                                    # ARB files and generated localizations
-```
+The app doesn't work on its own: login, registration and every other feature that depends on data need the
+API to be running and reachable from the device. Follow the API's README to set it up (including its
+database) before running the app.
+
+The app doesn't have a hardcoded server address. The API URL is passed at build time, which makes it easy
+to point the same code at a local API during development or at a deployed one.
 
 ## Requirements
 
-- Flutter SDK compatible with Dart `^3.11.5`
-- Android Studio/Xcode tooling for the target platform
-- A running Sprinter API instance
+- **Flutter SDK** — see the `environment` section of `pubspec.yaml` for the supported Flutter and Dart
+  versions. Run `flutter doctor` to check that your setup is complete.
+- **Android SDK** — installed through Android Studio or the command-line tools.
+- **An Android device** — an emulator created in Android Studio, or a physical device with USB debugging
+  enabled.
+- **A running Sprinter API instance** — see [Backend](#backend).
 
 ## Running Locally
 
-Install packages:
+1. **Start the backend.** Bring up the API's dependencies (such as the database) and run the Sprinter API.
+   Note the port it is listening on.
 
-```bash
-flutter pub get
-```
+2. **Install packages:**
 
-Run the app with the API URL configured through `--dart-define`:
+   ```bash
+   flutter pub get
+   ```
 
-```bash
-flutter run --dart-define="baseURL=http://10.0.2.2:<PORT>"
-```
+3. **Run the app**, passing the API URL through `--dart-define`:
 
-Add a Sentry DSN when you want runtime reporting enabled:
+   ```bash
+   flutter run --dart-define="baseURL=<API_URL>"
+   ```
 
-```bash
-flutter run \
-  --dart-define="baseURL=http://10.0.2.2:<PORT>" \
-  --dart-define="sentryDSN=https://key@org.ingest.sentry.io/project"
-```
+   The URL depends on where the app is running:
 
-Common local backend URLs:
+   | Target | API URL | Why |
+   | --- | --- | --- |
+   | Android emulator | `http://10.0.2.2:<PORT>` | `10.0.2.2` is the emulator's alias for your computer's `localhost`. |
+   | Physical device | `http://<your-local-ip>:<PORT>` | The device must be on the same network as your computer. |
 
-| Target | URL |
-| --- | --- |
-| Android emulator | `http://10.0.2.2:<PORT>` |
-| iOS simulator | `http://localhost:<PORT>` |
-| Physical device | `http://<your-local-ip>:<PORT>` |
+   If more than one device is connected, list them and pick one:
 
-List devices and choose one explicitly if needed:
+   ```bash
+   flutter devices
+   flutter run -d <device_id> --dart-define="baseURL=<API_URL>"
+   ```
 
-```bash
-flutter devices
-flutter run -d <device_id> --dart-define="baseURL=<API_URL>"
-```
+### Troubleshooting
 
-## Localization
-
-Localization source files live in `lib/l10n`:
-
-- `app_en.arb`
-- `app_pt.arb`
-- `app_es.arb`
-
-The project has `flutter.generate` enabled and uses `l10n.yaml`, so generated localization files are produced by Flutter tooling when needed.
+- **Requests fail or the app reports no connection:** check that the API is running, that the port in
+  `baseURL` is correct and, on a physical device, that your computer's firewall allows connections on that
+  port.
+- **Nothing happens when logging in after changing `baseURL`:** `--dart-define` values are compiled into
+  the app, so stop it and run `flutter run` again — hot reload doesn't pick up the new value.
 
 ## Quality Checks
 
-Run static analysis before opening a pull request:
+The project uses Flutter's recommended lints and also requires documentation on every public member
+(see `analysis_options.yaml`). Run the analyzer before opening a pull request:
 
 ```bash
-flutter analyze
+flutter analyze --fatal-infos
 ```
 
-Run tests:
-
-```bash
-flutter test
-```
-
-## Recommended Startup Order
-
-1. Start the backend database/container dependencies.
-2. Run the Sprinter API.
-3. Confirm the API is reachable from the target device or emulator.
-4. Run the Flutter app with the correct `baseURL`.
+The same check runs on GitHub Actions for every push and pull request to `master`, and fails on any issue,
+including infos.
 
 ## License
 

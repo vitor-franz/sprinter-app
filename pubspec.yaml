@@ -28,6 +28,7 @@ dependencies:
 flutter_native_splash:
   color: "#FFFFFF"
   image: assets/logos/logo.png
+  ios: false
   android_12:
     color: "#FFFFFF"
     image: assets/logos/logo.png
@@ -41,7 +42,6 @@ dev_dependencies:
 
 flutter_icons:
   android: true
-  ios: true
   image_path: "assets/logos/logo.png"
 
 flutter:
