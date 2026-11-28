@@ -1,8 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:sprinter/domain/entities/entity_settings.dart';
 import 'package:sprinter/infrastructure/repositories/settings.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
-import 'package:sprinter/l10n/app_localizations.dart';
+import 'package:sprinter/logger.dart';
 
 /// Creates the [SettingsRepository] that keeps the app preferences in [storage].
 SettingsRepository newSettingsRepository(AppStorage storage) {
@@ -15,39 +15,54 @@ class _SettingsRepository implements SettingsRepository {
   final AppStorage _storage;
 
   @override
-  Future<Locale> getLanguage() async {
-    final languageCode = await _storage.readString(StorageKeys.languageKey);
-    if (languageCode != null) {
-      return Locale(languageCode);
+  Future<Language?> getLanguage() async {
+    try {
+      final code = await _storage.readString(StorageKeys.languageKey);
+      if (code == null) {
+        return null;
+      }
+
+      return Language.fromCode(code);
+    } catch (e, stackTrace) {
+      logger.e('failed to read language', error: e, stackTrace: stackTrace);
+      return null;
     }
-
-    // No saved preference: follow the device language when the app supports it.
-    final deviceLocale = WidgetsBinding.instance.platformDispatcher.locale;
-    final isSupported = AppLocalizations.supportedLocales.any(
-      (locale) => locale.languageCode == deviceLocale.languageCode,
-    );
-
-    return isSupported
-        ? Locale(deviceLocale.languageCode)
-        : const Locale('en');
   }
 
   @override
-  Future<void> updateLanguage(Locale locale) async {
-    await _storage.writeString(
-      key: StorageKeys.languageKey,
-      value: locale.languageCode,
-    );
+  Future<void> updateLanguage(Language? language) async {
+    try {
+      if (language == null) {
+        await _storage.deleteString(StorageKeys.languageKey);
+        return;
+      }
+
+      await _storage.writeString(
+        key: StorageKeys.languageKey,
+        value: language.code,
+      );
+    } catch (e, stackTrace) {
+      logger.e('failed to save language', error: e, stackTrace: stackTrace);
+    }
   }
 
   @override
-  Future<ThemeMode> getTheme() async {
-    final theme = await _storage.readString(StorageKeys.themeKey);
-    return ThemeMode.values.asNameMap()[theme] ?? ThemeMode.system;
+  Future<ThemePreference> getTheme() async {
+    try {
+      final theme = await _storage.readString(StorageKeys.themeKey);
+      return ThemePreference.values.asNameMap()[theme] ?? .system;
+    } catch (e, stackTrace) {
+      logger.e('failed to read theme', error: e, stackTrace: stackTrace);
+      return .system;
+    }
   }
 
   @override
-  Future<void> updateTheme(ThemeMode theme) async {
-    await _storage.writeString(key: StorageKeys.themeKey, value: theme.name);
+  Future<void> updateTheme(ThemePreference theme) async {
+    try {
+      await _storage.writeString(key: StorageKeys.themeKey, value: theme.name);
+    } catch (e, stackTrace) {
+      logger.e('failed to save theme', error: e, stackTrace: stackTrace);
+    }
   }
 }

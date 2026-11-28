@@ -1,18 +1,16 @@
-import 'dart:ui' show Locale;
-
-import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:sprinter/domain/entities/entity_settings.dart';
 
 /// Defines the interface for managing settings.
 abstract class SettingsUseCase {
-  /// Updates the language preference.
-  Future<void> updateLanguage(Locale locale);
+  /// Saves the language preference; null means following the device.
+  Future<void> updateLanguage(Language? language);
 
-  /// Get the saved language preference.
-  Future<Locale> getLanguage();
+  /// Gets the saved language preference; null means following the device.
+  Future<Language?> getLanguage();
 
-  /// Updates the theme preference.
-  Future<void> updateTheme(ThemeMode theme);
+  /// Saves the theme preference.
+  Future<void> updateTheme(ThemePreference theme);
 
-  /// Get the saved theme preference.
-  Future<ThemeMode> getTheme();
+  /// Gets the saved theme preference.
+  Future<ThemePreference> getTheme();
 }

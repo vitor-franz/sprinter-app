@@ -1,6 +1,4 @@
-import 'dart:ui' show Locale;
-
-import 'package:material_ui/material_ui.dart' show ThemeMode;
+import 'package:sprinter/domain/entities/entity_settings.dart';
 import 'package:sprinter/domain/usecases/settings.dart';
 import 'package:sprinter/infrastructure/repositories/settings.dart';
 
@@ -15,22 +13,22 @@ class _SettingsUseCase implements SettingsUseCase {
   final SettingsRepository _repository;
 
   @override
-  Future<Locale> getLanguage() async {
+  Future<Language?> getLanguage() async {
     return await _repository.getLanguage();
   }
 
   @override
-  Future<void> updateLanguage(Locale locale) async {
-    return await _repository.updateLanguage(locale);
+  Future<void> updateLanguage(Language? language) async {
+    return await _repository.updateLanguage(language);
   }
 
   @override
-  Future<ThemeMode> getTheme() async {
+  Future<ThemePreference> getTheme() async {
     return await _repository.getTheme();
   }
 
   @override
-  Future<void> updateTheme(ThemeMode theme) async {
+  Future<void> updateTheme(ThemePreference theme) async {
     return await _repository.updateTheme(theme);
   }
 }

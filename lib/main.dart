@@ -18,10 +18,10 @@ Future<void> main() async {
   // Initialize use cases
   initialize();
 
-  // The splash stays until the saved user is loaded, so the app opens
-  // directly on the right screen.
+  // The splash stays until the saved user and settings are loaded, so the app
+  // opens directly on the right screen, language and theme.
   final appState = AppState();
-  await appState.loadUser();
+  await (appState.loadUser(), appState.loadSettings()).wait;
 
   final router = createRouter(
     initialLocation: appState.user != null ? AppRoutes.home : AppRoutes.login,
@@ -53,7 +53,15 @@ class SprinterApp extends StatelessWidget {
     return MaterialApp.router(
       debugShowCheckedModeBanner: false,
       title: 'Sprinter',
-      themeMode: appState.theme,
+      themeMode: switch (appState.theme) {
+        .system => ThemeMode.system,
+        .light => ThemeMode.light,
+        .dark => ThemeMode.dark,
+      },
+      locale: switch (appState.language) {
+        final language? => Locale(language.code),
+        null => null,
+      },
       theme: lightTheme,
       darkTheme: darkTheme,
       routerConfig: router,
