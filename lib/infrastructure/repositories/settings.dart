@@ -1,6 +1,6 @@
-// TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'dart:ui' show Locale;
+
+import 'package:material_ui/material_ui.dart' show ThemeMode;
 
 /// Defines the interface for managing settings.
 abstract class SettingsRepository {

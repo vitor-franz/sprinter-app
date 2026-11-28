@@ -1,6 +1,4 @@
-// TODO: migrate to package:material_ui once the Flutter 3.47+ deprecation is handled.
-// ignore: deprecated_member_use
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Row with a question and a link to switch between login and register.
