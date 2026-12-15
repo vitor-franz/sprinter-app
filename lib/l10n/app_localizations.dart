@@ -321,6 +321,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Get moving outdoors and turn every activity into rewards.'**
   String get registerSubtitle;
+
+  /// No description provided for @navHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get navHome;
+
+  /// No description provided for @navActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Activities'**
+  String get navActivities;
+
+  /// No description provided for @navStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get navStore;
+
+  /// No description provided for @navProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Profile'**
+  String get navProfile;
 }
 
 class _AppLocalizationsDelegate

@@ -35,5 +35,9 @@
   "signIn": "Sign in",
   "defaultErrorMessage": "An error has occurred.",
   "dismiss": "Dismiss",
-  "registerSubtitle": "Get moving outdoors and turn every activity into rewards."
+  "registerSubtitle": "Get moving outdoors and turn every activity into rewards.",
+  "navHome": "Home",
+  "navActivities": "Activities",
+  "navStore": "Store",
+  "navProfile": "Profile"
 }

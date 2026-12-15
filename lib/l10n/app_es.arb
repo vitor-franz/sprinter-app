@@ -35,5 +35,9 @@
   "signIn": "Iniciar sesión",
   "defaultErrorMessage": "Se ha producido un error.",
   "dismiss": "Descartar",
-  "registerSubtitle": "Muévete al aire libre y convierte cada actividad en premios."
+  "registerSubtitle": "Muévete al aire libre y convierte cada actividad en premios.",
+  "navHome": "Inicio",
+  "navActivities": "Actividades",
+  "navStore": "Tienda",
+  "navProfile": "Perfil"
 }

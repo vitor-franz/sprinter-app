@@ -136,4 +136,16 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get registerSubtitle =>
       'Mova-se ao ar livre e transforme cada atividade em prêmios.';
+
+  @override
+  String get navHome => 'Início';
+
+  @override
+  String get navActivities => 'Atividades';
+
+  @override
+  String get navStore => 'Loja';
+
+  @override
+  String get navProfile => 'Perfil';
 }

@@ -14,11 +14,17 @@ class AuthenticationSteps extends StatelessWidget {
 
     return Row(
       children: [
-        Expanded(child: _Step(number: '01', label: l10n!.stepMove)),
+        Expanded(
+          child: _Step(number: '01', label: l10n!.stepMove),
+        ),
         const SizedBox(width: 8),
-        Expanded(child: _Step(number: '02', label: l10n.stepCollect)),
+        Expanded(
+          child: _Step(number: '02', label: l10n.stepCollect),
+        ),
         const SizedBox(width: 8),
-        Expanded(child: _Step(number: '03', label: l10n.stepRedeem)),
+        Expanded(
+          child: _Step(number: '03', label: l10n.stepRedeem),
+        ),
       ],
     );
   }

@@ -29,11 +29,10 @@ class AuthenticationRedirectRow extends StatelessWidget {
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Text(
-          redirectToRegister ? l10n!.noAccountQuestion : l10n!.hasAccountQuestion,
-          style: TextStyle(
-            fontSize: 15,
-            color: colorScheme.onSurfaceVariant,
-          ),
+          redirectToRegister
+              ? l10n!.noAccountQuestion
+              : l10n!.hasAccountQuestion,
+          style: TextStyle(fontSize: 15, color: colorScheme.onSurfaceVariant),
         ),
         TextButton(
           onPressed: enabled ? callback : null,

@@ -136,4 +136,16 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get registerSubtitle =>
       'Muévete al aire libre y convierte cada actividad en premios.';
+
+  @override
+  String get navHome => 'Inicio';
+
+  @override
+  String get navActivities => 'Actividades';
+
+  @override
+  String get navStore => 'Tienda';
+
+  @override
+  String get navProfile => 'Perfil';
 }

@@ -1,7 +1,11 @@
 import 'package:go_router/go_router.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/login/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/register/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/activities/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/profile/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/product/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/shell/shell_screen.dart';
 
 /// Store the routes for the application.
 abstract class AppRoutes {
@@ -12,8 +16,17 @@ abstract class AppRoutes {
   /// Defines the route for the Register Screen.
   static const register = '/register';
 
-  /// Defines the route for the Home Screen.
+  /// Defines the route for the Home Screen (first tab of the bottom navigation).
   static const home = '/home';
+
+  /// Defines the route for the Activities Screen (second tab).
+  static const activities = '/activities';
+
+  /// Defines the route for the Products Screen, the store (third tab).
+  static const products = '/products';
+
+  /// Defines the route for the Profile Screen (fourth tab).
+  static const profile = '/profile';
 }
 
 /// Creates the router for the application, starting at [initialLocation].
@@ -32,9 +45,43 @@ GoRouter createRouter({required String initialLocation}) {
         path: AppRoutes.register,
         builder: (_, _) => const RegisterScreen(),
       ),
-      GoRoute(
-        path: AppRoutes.home,
-        builder: (_, _) => const HomeScreen(),
+      StatefulShellRoute.indexedStack(
+        builder: (_, _, navigationShell) =>
+            ShellScreen(navigationShell: navigationShell),
+        branches: [
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.home,
+                builder: (_, _) => const HomeScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.activities,
+                builder: (_, _) => const ActivitiesScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.products,
+                builder: (_, _) => const ProductsScreen(),
+              ),
+            ],
+          ),
+          StatefulShellBranch(
+            routes: [
+              GoRoute(
+                path: AppRoutes.profile,
+                builder: (_, _) => const ProfileScreen(),
+              ),
+            ],
+          ),
+        ],
       ),
     ],
   );

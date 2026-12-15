@@ -35,5 +35,9 @@
   "signIn": "Entrar",
   "defaultErrorMessage": "Ocorreu um erro.",
   "dismiss": "Dispensar",
-  "registerSubtitle": "Mova-se ao ar livre e transforme cada atividade em prêmios."
+  "registerSubtitle": "Mova-se ao ar livre e transforme cada atividade em prêmios.",
+  "navHome": "Início",
+  "navActivities": "Atividades",
+  "navStore": "Loja",
+  "navProfile": "Perfil"
 }
