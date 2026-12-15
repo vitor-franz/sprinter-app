@@ -66,8 +66,42 @@ class AppLocalizationsEs extends AppLocalizations {
       'No tienes permiso para realizar esta acción. Por favor, inicia sesión con la cuenta correcta.';
 
   @override
+  String get loginTitle => 'Cada paso cuenta.';
+
+  @override
+  String get stepRedeem => 'Canjea';
+
+  @override
+  String get stepCollect => 'Acumula';
+
+  @override
+  String get stepMove => 'Muévete';
+
+  @override
+  String get registerAction => 'Crear cuenta';
+
+  @override
+  String get loginRewardsHint =>
+      'Cada km al aire libre se convierte en hojas para canjear por premios.';
+
+  @override
+  String get registerTitle => 'Empieza tu sendero.';
+
+  @override
+  String get emailHint => 'tu@email.com';
+
+  @override
+  String get loginPasswordHint => 'Tu contraseña';
+
+  @override
+  String get nameHint => '¿Cómo te llamamos?';
+
+  @override
+  String get registerPasswordHint => 'Crea una contraseña';
+
+  @override
   String get loginSubtitle =>
-      'Inicia sesión en la aplicación para comenzar a realizar actividades.';
+      'Inicia sesión para seguir registrando tus actividades al aire libre.';
 
   @override
   String get email => 'Correo electrónico';
@@ -80,9 +114,6 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get loginAction => 'Acceso';
-
-  @override
-  String get or => 'o';
 
   @override
   String get noAccountQuestion => '¿No tienes cuenta?';
@@ -104,5 +135,5 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get registerSubtitle =>
-      'Crea una cuenta para empezar a realizar actividades.';
+      'Muévete al aire libre y convierte cada actividad en premios.';
 }

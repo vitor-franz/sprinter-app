@@ -66,7 +66,42 @@ class AppLocalizationsEn extends AppLocalizations {
       'You do not have permission to perform this action. Please log in with the correct account.';
 
   @override
-  String get loginSubtitle => 'Log in the app to start to do activities';
+  String get loginTitle => 'Every step counts.';
+
+  @override
+  String get stepRedeem => 'Redeem';
+
+  @override
+  String get stepCollect => 'Collect';
+
+  @override
+  String get stepMove => 'Move';
+
+  @override
+  String get registerAction => 'Create account';
+
+  @override
+  String get loginRewardsHint =>
+      'Every km outdoors turns into leaves you can trade for rewards.';
+
+  @override
+  String get registerTitle => 'Start your trail.';
+
+  @override
+  String get emailHint => 'you@email.com';
+
+  @override
+  String get loginPasswordHint => 'Your password';
+
+  @override
+  String get nameHint => 'What should we call you?';
+
+  @override
+  String get registerPasswordHint => 'Create a password';
+
+  @override
+  String get loginSubtitle =>
+      'Log in to keep tracking your outdoor activities.';
 
   @override
   String get email => 'Email';
@@ -79,9 +114,6 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get loginAction => 'Log In';
-
-  @override
-  String get or => 'or';
 
   @override
   String get noAccountQuestion => 'Don\'t have an account?';
@@ -102,5 +134,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get dismiss => 'Dismiss';
 
   @override
-  String get registerSubtitle => 'Create an account to start doing activities.';
+  String get registerSubtitle =>
+      'Get moving outdoors and turn every activity into rewards.';
 }

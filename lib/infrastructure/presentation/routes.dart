@@ -1,6 +1,6 @@
 import 'package:go_router/go_router.dart';
-import 'package:sprinter/infrastructure/presentation/features/authentication/login/login_screen.dart';
-import 'package:sprinter/infrastructure/presentation/features/authentication/register/register_screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/authentication/login/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/authentication/register/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_screen.dart';
 
 /// Store the routes for the application.

@@ -31,8 +31,8 @@ class AuthenticationRedirectRow extends StatelessWidget {
         Text(
           redirectToRegister ? l10n!.noAccountQuestion : l10n!.hasAccountQuestion,
           style: TextStyle(
-            fontSize: 14,
-            color: colorScheme.onSurface.withValues(alpha: 0.6),
+            fontSize: 15,
+            color: colorScheme.onSurfaceVariant,
           ),
         ),
         TextButton(
@@ -45,7 +45,7 @@ class AuthenticationRedirectRow extends StatelessWidget {
           ),
           child: Text(
             redirectToRegister ? l10n.signUp : l10n.signIn,
-            style: TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
+            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
           ),
         ),
       ],

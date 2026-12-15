@@ -7,6 +7,7 @@ class DefaultButton extends StatelessWidget {
     super.key,
     required this.callback,
     required this.text,
+    this.icon,
     this.loading = false,
     this.enabled = true,
   });
@@ -16,6 +17,9 @@ class DefaultButton extends StatelessWidget {
 
   /// Label of the button.
   final String text;
+
+  /// Optional icon shown after [text] (e.g. an arrow for "continue" actions).
+  final IconData? icon;
 
   /// When true, the button is disabled and shows a spinner instead of [text].
   final bool loading;
@@ -29,6 +33,7 @@ class DefaultButton extends StatelessWidget {
 
     return SizedBox(
       width: double.infinity,
+      height: 56,
       child: ElevatedButton(
         onPressed: loading || !enabled ? null : callback,
         style: ElevatedButton.styleFrom(
@@ -40,23 +45,29 @@ class DefaultButton extends StatelessWidget {
           disabledForegroundColor: loading
               ? colorScheme.onPrimary
               : colorScheme.onPrimary.withValues(alpha: 0.7),
-          padding: const EdgeInsets.symmetric(vertical: 14),
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(12),
-          ),
-          elevation: 2,
+          shape: const StadiumBorder(),
+          elevation: 0,
         ),
         child: loading
             ? SizedBox.square(
-                dimension: 20,
+                dimension: 22,
                 child: CircularProgressIndicator(
-                  strokeWidth: 2,
+                  strokeWidth: 2.5,
                   color: colorScheme.onPrimary,
                 ),
               )
-            : Text(
-                text,
-                style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600),
+            : Row(
+                mainAxisSize: .min,
+                children: [
+                  Text(
+                    text,
+                    style: const TextStyle(fontSize: 16, fontWeight: .w600),
+                  ),
+                  if (icon != null) ...[
+                    const SizedBox(width: 10),
+                    Icon(icon, size: 20),
+                  ],
+                ],
               ),
       ),
     );

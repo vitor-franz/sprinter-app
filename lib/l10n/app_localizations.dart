@@ -184,10 +184,76 @@ abstract class AppLocalizations {
   /// **'You do not have permission to perform this action. Please log in with the correct account.'**
   String get unauthorizedError;
 
+  /// No description provided for @loginTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Every step counts.'**
+  String get loginTitle;
+
+  /// No description provided for @stepRedeem.
+  ///
+  /// In en, this message translates to:
+  /// **'Redeem'**
+  String get stepRedeem;
+
+  /// No description provided for @stepCollect.
+  ///
+  /// In en, this message translates to:
+  /// **'Collect'**
+  String get stepCollect;
+
+  /// No description provided for @stepMove.
+  ///
+  /// In en, this message translates to:
+  /// **'Move'**
+  String get stepMove;
+
+  /// No description provided for @registerAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Create account'**
+  String get registerAction;
+
+  /// No description provided for @loginRewardsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every km outdoors turns into leaves you can trade for rewards.'**
+  String get loginRewardsHint;
+
+  /// No description provided for @registerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start your trail.'**
+  String get registerTitle;
+
+  /// No description provided for @emailHint.
+  ///
+  /// In en, this message translates to:
+  /// **'you@email.com'**
+  String get emailHint;
+
+  /// No description provided for @loginPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Your password'**
+  String get loginPasswordHint;
+
+  /// No description provided for @nameHint.
+  ///
+  /// In en, this message translates to:
+  /// **'What should we call you?'**
+  String get nameHint;
+
+  /// No description provided for @registerPasswordHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a password'**
+  String get registerPasswordHint;
+
   /// No description provided for @loginSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Log in the app to start to do activities'**
+  /// **'Log in to keep tracking your outdoor activities.'**
   String get loginSubtitle;
 
   /// No description provided for @email.
@@ -213,12 +279,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Log In'**
   String get loginAction;
-
-  /// No description provided for @or.
-  ///
-  /// In en, this message translates to:
-  /// **'or'**
-  String get or;
 
   /// No description provided for @noAccountQuestion.
   ///
@@ -259,7 +319,7 @@ abstract class AppLocalizations {
   /// No description provided for @registerSubtitle.
   ///
   /// In en, this message translates to:
-  /// **'Create an account to start doing activities.'**
+  /// **'Get moving outdoors and turn every activity into rewards.'**
   String get registerSubtitle;
 }
 

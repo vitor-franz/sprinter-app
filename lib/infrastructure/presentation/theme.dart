@@ -1,35 +1,62 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Light theme for the application
+/// Font family for body text, set as the default of both themes.
+const bodyFontFamily = 'Inter';
+
+/// Serif font family for headings and the wordmark.
+const headingFontFamily = 'Fraunces';
+
+/// Light theme for the application ("Trilha": paper, forest green and
+/// terracotta).
+///
+/// [ColorScheme.tertiary] is the rewards color (leaves, prizes) and the focus
+/// accent of the fields.
 final lightTheme = ThemeData(
   brightness: .light,
-  scaffoldBackgroundColor: const Color(0xFFF5F5F5),
+  fontFamily: bodyFontFamily,
+  scaffoldBackgroundColor: const Color(0xFFF4EFE4),
   colorScheme: const .light(
     brightness: .light,
-    primary: Color(0xFF1C5E21),
-    onPrimary: Color(0xFFFFFFFF),
-    secondary: Color(0xFFA5D6A7),
-    onSecondary: Color(0xFFFFFFFF),
-    error: Color(0xFFB71C1C),
+    primary: Color(0xFF1F5A3D),
+    onPrimary: Color(0xFFF4EFE4),
+    secondary: Color(0xFFE3EBE4),
+    onSecondary: Color(0xFF1F5A3D),
+    tertiary: Color(0xFFB0551F),
+    onTertiary: Color(0xFFFFFFFF),
+    tertiaryContainer: Color(0xFFF6E1D3),
+    onTertiaryContainer: Color(0xFF7A3A12),
+    error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
-    surface: Color(0xFFFFFFFF),
-    onSurface: Color(0xFF212121),
+    surface: Color(0xFFFBF8F1),
+    onSurface: Color(0xFF1E2A22),
+    onSurfaceVariant: Color(0xFF5A665D),
+    outline: Color(0xFFB8B8AE),
+    outlineVariant: Color(0xFFD8D4C8),
   ),
 );
 
-/// Dark theme for the application
+/// Dark theme for the application ("Trilha noturna": deep forest, cream text,
+/// lighter green and terracotta so they keep their contrast).
 final darkTheme = ThemeData(
   brightness: .dark,
-  scaffoldBackgroundColor: const Color(0xFF121212),
+  fontFamily: bodyFontFamily,
+  scaffoldBackgroundColor: const Color(0xFF111814),
   colorScheme: const .dark(
     brightness: .dark,
-    primary: Color(0xFF4CAF50),
-    onPrimary: Color(0xFF000000),
-    secondary: Color(0xFF2E7D32),
-    onSecondary: Color(0xFFFFFFFF),
-    error: Color(0xFFEF9A9A),
-    onError: Color(0xFF000000),
-    surface: Color(0xFF1E1E1E),
-    onSurface: Color(0xFFE0E0E0),
+    primary: Color(0xFF8FCBA6),
+    onPrimary: Color(0xFF0F2A1C),
+    secondary: Color(0xFF23332A),
+    onSecondary: Color(0xFFEFE9DC),
+    tertiary: Color(0xFFE89A6B),
+    onTertiary: Color(0xFF2B1406),
+    tertiaryContainer: Color(0xFF3A2418),
+    onTertiaryContainer: Color(0xFFF3C4A6),
+    error: Color(0xFFF2B8B5),
+    onError: Color(0xFF601410),
+    surface: Color(0xFF18221C),
+    onSurface: Color(0xFFEFE9DC),
+    onSurfaceVariant: Color(0xFFA9B3A9),
+    outline: Color(0xFF4A574E),
+    outlineVariant: Color(0xFF2C3830),
   ),
 );
