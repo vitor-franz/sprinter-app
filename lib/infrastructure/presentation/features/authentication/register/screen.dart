@@ -4,7 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/modules/authentication/error.dart';
-import 'package:sprinter/infrastructure/app_state.dart';
+import 'package:sprinter/infrastructure/presentation/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/layout.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/redirect_row.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/components/steps.dart';

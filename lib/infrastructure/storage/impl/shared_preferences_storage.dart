@@ -1,6 +1,5 @@
 import 'package:shared_preferences/shared_preferences.dart';
-import 'dart:convert';
-import '../storage.dart';
+import 'package:sprinter/infrastructure/storage/storage.dart';
 
 /// Creates the plain [AppStorage], for non-sensitive preferences such as theme and language.
 AppStorage newSharedPreferencesStorage() {
@@ -8,39 +7,20 @@ AppStorage newSharedPreferencesStorage() {
 }
 
 class _SharedPreferencesStorage implements AppStorage {
+  final _preferences = SharedPreferencesAsync();
+
   @override
   Future<String?> readString(String key) async {
-    final prefs = await SharedPreferences.getInstance();
-    return prefs.getString(key);
+    return await _preferences.getString(key);
   }
 
   @override
   Future<void> writeString({required String key, required String value}) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, value);
+    await _preferences.setString(key, value);
   }
 
   @override
-  Future<Map<String, dynamic>?> readJSON(String key) async {
-    final prefs = await SharedPreferences.getInstance();
-
-    final value = prefs.getString(key);
-    if (value == null) {
-      return null;
-    }
-
-    return jsonDecode(value);
-  }
-
-  @override
-  Future<void> writeJSON<T>({required String key, required T value}) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.setString(key, jsonEncode(value));
-  }
-
-  @override
-  Future<void> deleteString(String key) async {
-    final prefs = await SharedPreferences.getInstance();
-    await prefs.remove(key);
+  Future<void> delete(String key) async {
+    await _preferences.remove(key);
   }
 }

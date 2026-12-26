@@ -17,7 +17,7 @@ class _SettingsRepository implements SettingsRepository {
   @override
   Future<Language?> getLanguage() async {
     try {
-      final code = await _storage.readString(StorageKeys.languageKey);
+      final code = await _storage.readString(StorageKeys.language);
       if (code == null) {
         return null;
       }
@@ -33,12 +33,12 @@ class _SettingsRepository implements SettingsRepository {
   Future<void> updateLanguage(Language? language) async {
     try {
       if (language == null) {
-        await _storage.deleteString(StorageKeys.languageKey);
+        await _storage.delete(StorageKeys.language);
         return;
       }
 
       await _storage.writeString(
-        key: StorageKeys.languageKey,
+        key: StorageKeys.language,
         value: language.code,
       );
     } catch (e, stackTrace) {
@@ -49,7 +49,7 @@ class _SettingsRepository implements SettingsRepository {
   @override
   Future<ThemePreference> getTheme() async {
     try {
-      final theme = await _storage.readString(StorageKeys.themeKey);
+      final theme = await _storage.readString(StorageKeys.theme);
       return ThemePreference.values.asNameMap()[theme] ?? .system;
     } catch (e, stackTrace) {
       logger.e('failed to read theme', error: e, stackTrace: stackTrace);
@@ -60,7 +60,7 @@ class _SettingsRepository implements SettingsRepository {
   @override
   Future<void> updateTheme(ThemePreference theme) async {
     try {
-      await _storage.writeString(key: StorageKeys.themeKey, value: theme.name);
+      await _storage.writeString(key: StorageKeys.theme, value: theme.name);
     } catch (e, stackTrace) {
       logger.e('failed to save theme', error: e, stackTrace: stackTrace);
     }

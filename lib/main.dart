@@ -3,8 +3,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:sprinter/build_flags.dart';
-import 'package:sprinter/infrastructure/app_state.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
+import 'package:sprinter/infrastructure/presentation/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
@@ -25,8 +25,8 @@ Future<void> main() async {
   // Add native splash screen
   FlutterNativeSplash.preserve(widgetsBinding: WidgetsBinding.instance);
 
-  // Initialize use cases
-  initialize();
+  // Create the storages, repositories and use cases
+  initializeDependencies();
 
   // The splash stays until the saved user and settings are loaded, so the app
   // opens directly on the right screen, language and theme.

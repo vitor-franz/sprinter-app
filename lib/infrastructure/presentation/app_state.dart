@@ -1,36 +1,34 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/core/result.dart';
-import 'package:sprinter/entities/user.dart';
-import 'package:sprinter/modules/user/error.dart';
 import 'package:sprinter/entities/settings.dart';
+import 'package:sprinter/entities/user.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
 /// Represents the application state.
 class AppState with ChangeNotifier {
+  User? _user;
+  Language? _language;
+  var _theme = ThemePreference.system;
+
   /// The user of the app.
-  User? user;
+  User? get user => _user;
 
   /// The user's preferred language; null follows the device.
-  Language? language;
+  Language? get language => _language;
 
   /// The user's preferred theme.
-  var theme = ThemePreference.system;
-
-  /// Defines the loading state.
-  var loading = false;
+  ThemePreference get theme => _theme;
 
   /// Loads the logged user from storage.
   ///
   /// Called before the app starts (to decide the initial route) and after a
   /// successful login or register.
   Future<void> loadUser() async {
-    loading = true;
-    notifyListeners();
-
     final result = await userUseCase.getUserInformation();
-    user = result is Success<User, UserError> ? result.value : null;
-
-    loading = false;
+    _user = switch (result) {
+      Success(:final value) => value,
+      Failure() => null,
+    };
     notifyListeners();
   }
 
@@ -41,8 +39,8 @@ class AppState with ChangeNotifier {
       settingsUseCase.getTheme(),
     ).wait;
 
-    language = savedLanguage;
-    theme = savedTheme;
+    _language = savedLanguage;
+    _theme = savedTheme;
     notifyListeners();
   }
 
@@ -51,7 +49,7 @@ class AppState with ChangeNotifier {
   /// The in-memory value is the source of truth: if saving fails, the choice
   /// still holds until the app restarts.
   Future<void> setLanguage(Language? value) async {
-    language = value;
+    _language = value;
     notifyListeners();
 
     await settingsUseCase.updateLanguage(value);
@@ -62,7 +60,7 @@ class AppState with ChangeNotifier {
   /// The in-memory value is the source of truth: if saving fails, the choice
   /// still holds until the app restarts.
   Future<void> setTheme(ThemePreference value) async {
-    theme = value;
+    _theme = value;
     notifyListeners();
 
     await settingsUseCase.updateTheme(value);

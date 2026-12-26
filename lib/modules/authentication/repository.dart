@@ -183,7 +183,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
   Future<void> _clearSession() async {
     for (final key in [StorageKeys.authToken, StorageKeys.currentUser]) {
       try {
-        await _storage.deleteString(key);
+        await _storage.delete(key);
       } catch (e, stackTrace) {
         logger.e('failed to delete $key', error: e, stackTrace: stackTrace);
       }

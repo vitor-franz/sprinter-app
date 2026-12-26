@@ -1,7 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:sprinter/infrastructure/app_state.dart';
+import 'package:sprinter/infrastructure/presentation/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
