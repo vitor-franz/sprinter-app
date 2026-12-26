@@ -17,16 +17,12 @@ import 'state.dart';
 /// Screen where the user logs in with email and password.
 class LoginScreen extends StatelessWidget {
   /// Standard constructor.
-  const LoginScreen({super.key, this.initialEmail});
-
-  /// Email to fill in when the screen opens (e.g. right after an account was
-  /// created without a session).
-  final String? initialEmail;
+  const LoginScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => LoginState(initialEmail: initialEmail),
+      create: (_) => LoginState(),
       child: const _LoginScreen(),
     );
   }
@@ -62,6 +58,15 @@ class _LoginScreen extends StatelessWidget {
     context.go(AppRoutes.home);
   }
 
+  Future<void> _openRegister(BuildContext context, LoginState state) async {
+    final email = await context.push<String>(AppRoutes.register);
+    if (email == null || !context.mounted) {
+      return;
+    }
+
+    state.fillRegisteredEmail(email);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -69,7 +74,7 @@ class _LoginScreen extends StatelessWidget {
     return Consumer<LoginState>(
       builder: (context, state, _) {
         return AuthenticationLayout(
-          title: l10n!.loginTitle,
+          title: l10n.loginTitle,
           subtitle: l10n.loginSubtitle,
           form: Column(
             children: [
@@ -118,7 +123,7 @@ class _LoginScreen extends StatelessWidget {
           footer: AuthenticationRedirectRow(
             redirectToRegister: true,
             enabled: !state.loading,
-            callback: () => context.go(AppRoutes.register),
+            callback: () => _openRegister(context, state),
           ),
         );
       },
@@ -144,7 +149,7 @@ class _RewardsHint extends StatelessWidget {
 
         Expanded(
           child: Text(
-            l10n!.loginRewardsHint,
+            l10n.loginRewardsHint,
             style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),

@@ -7,7 +7,6 @@ class DefaultButton extends StatelessWidget {
     super.key,
     required this.callback,
     required this.text,
-    this.icon,
     this.loading = false,
     this.enabled = true,
   });
@@ -17,9 +16,6 @@ class DefaultButton extends StatelessWidget {
 
   /// Label of the button.
   final String text;
-
-  /// Optional icon shown after [text] (e.g. an arrow for "continue" actions).
-  final IconData? icon;
 
   /// When true, the button is disabled and shows a spinner instead of [text].
   final bool loading;
@@ -56,18 +52,9 @@ class DefaultButton extends StatelessWidget {
                   color: colorScheme.onPrimary,
                 ),
               )
-            : Row(
-                mainAxisSize: .min,
-                children: [
-                  Text(
-                    text,
-                    style: const TextStyle(fontSize: 16, fontWeight: .w600),
-                  ),
-                  if (icon != null) ...[
-                    const SizedBox(width: 10),
-                    Icon(icon, size: 20),
-                  ],
-                ],
+            : Text(
+                text,
+                style: const TextStyle(fontSize: 16, fontWeight: .w600),
               ),
       ),
     );

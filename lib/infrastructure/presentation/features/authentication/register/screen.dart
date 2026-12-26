@@ -53,12 +53,12 @@ class _RegisterScreen extends StatelessWidget {
       final email = state.registeredEmail;
       await showErrorModal(context, message: error.translate(l10n));
 
-      // The account exists but has no session: send the user to log in with
-      // the email they just registered.
+      // The account exists but has no session: send the user back to log in
+      // with the email they just registered.
       if (error == AuthenticationError.accountCreatedLoginRequiredError &&
           context.mounted) {
         TextInput.finishAutofillContext();
-        context.go(AppRoutes.login, extra: email);
+        context.pop(email);
       }
       return;
     }
@@ -73,70 +73,76 @@ class _RegisterScreen extends StatelessWidget {
 
     return Consumer<RegisterState>(
       builder: (context, state, _) {
-        return AuthenticationLayout(
-          title: l10n!.registerTitle,
-          subtitle: l10n.registerSubtitle,
-          form: Column(
-            children: [
-              const AuthenticationSteps(),
+        // Leaving during the request could log the user in while they are
+        // already back on the login screen.
+        return PopScope(
+          canPop: !state.loading,
+          child: AuthenticationLayout(
+            title: l10n.registerTitle,
+            subtitle: l10n.registerSubtitle,
+            form: Column(
+              children: [
+                const AuthenticationSteps(),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              // Saving is triggered only once the account exists, so leaving
-              // after a rejected attempt saves nothing.
-              AutofillGroup(
-                onDisposeAction: AutofillContextAction.cancel,
-                child: Column(
-                  children: [
-                    DefaultTextField(
-                      controller: state.nameController,
-                      focusNode: state.nameNode,
-                      textInputAction: .next,
-                      label: l10n.name,
-                      hint: l10n.nameHint,
-                      autofillHints: const [AutofillHints.name],
-                    ),
+                // Saving is triggered only once the account exists, so leaving
+                // after a rejected attempt saves nothing.
+                AutofillGroup(
+                  onDisposeAction: AutofillContextAction.cancel,
+                  child: Column(
+                    children: [
+                      DefaultTextField(
+                        controller: state.nameController,
+                        focusNode: state.nameNode,
+                        textInputAction: .next,
+                        label: l10n.name,
+                        hint: l10n.nameHint,
+                        autofillHints: const [AutofillHints.name],
+                      ),
 
-                    const SizedBox(height: 24),
+                      const SizedBox(height: 24),
 
-                    DefaultTextField(
-                      controller: state.emailController,
-                      focusNode: state.emailNode,
-                      textInputAction: .next,
-                      label: l10n.email,
-                      hint: l10n.emailHint,
-                      autofillHints: const [AutofillHints.email],
-                    ),
+                      DefaultTextField(
+                        controller: state.emailController,
+                        focusNode: state.emailNode,
+                        textInputAction: .next,
+                        label: l10n.email,
+                        hint: l10n.emailHint,
+                        autofillHints: const [AutofillHints.email],
+                      ),
 
-                    const SizedBox(height: 24),
+                      const SizedBox(height: 24),
 
-                    DefaultTextField(
-                      controller: state.passwordController,
-                      focusNode: state.passwordNode,
-                      textInputAction: .done,
-                      label: l10n.password,
-                      hint: l10n.registerPasswordHint,
-                      isPassword: true,
-                      autofillHints: const [AutofillHints.newPassword],
-                    ),
-                  ],
+                      DefaultTextField(
+                        controller: state.passwordController,
+                        focusNode: state.passwordNode,
+                        textInputAction: .done,
+                        label: l10n.password,
+                        hint: l10n.registerPasswordHint,
+                        isPassword: true,
+                        autofillHints: const [AutofillHints.newPassword],
+                        onSubmitted: (_) => _submit(context, state, l10n),
+                      ),
+                    ],
+                  ),
                 ),
-              ),
 
-              const SizedBox(height: 32),
+                const SizedBox(height: 32),
 
-              DefaultButton(
-                loading: state.loading,
-                enabled: state.canSubmit,
-                callback: () => _submit(context, state, l10n),
-                text: l10n.registerAction,
-              ),
-            ],
-          ),
-          footer: AuthenticationRedirectRow(
-            redirectToRegister: false,
-            enabled: !state.loading,
-            callback: () => context.go(AppRoutes.login),
+                DefaultButton(
+                  loading: state.loading,
+                  enabled: state.canSubmit,
+                  callback: () => _submit(context, state, l10n),
+                  text: l10n.registerAction,
+                ),
+              ],
+            ),
+            footer: AuthenticationRedirectRow(
+              redirectToRegister: false,
+              enabled: !state.loading,
+              callback: () => context.pop(),
+            ),
           ),
         );
       },

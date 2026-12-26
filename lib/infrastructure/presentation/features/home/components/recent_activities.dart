@@ -2,8 +2,8 @@ import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/entities/activity.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_section_header.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/section_header.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
@@ -18,7 +18,7 @@ class HomeRecentActivities extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
@@ -59,7 +59,7 @@ class _RecentActivityTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
@@ -151,8 +151,10 @@ class _RecentActivityTile extends StatelessWidget {
   /// "Today", "Yesterday", or the day and month.
   String _date(AppLocalizations l10n, String locale, DateTime date) {
     final now = DateTime.now();
-    final today = DateTime(now.year, now.month, now.day);
-    final day = DateTime(date.year, date.month, date.day);
+    // In UTC every day has 24 hours; local days can have 23 because of
+    // daylight saving time, which would make yesterday count as today.
+    final today = DateTime.utc(now.year, now.month, now.day);
+    final day = DateTime.utc(date.year, date.month, date.day);
     final daysAgo = today.difference(day).inDays;
 
     if (daysAgo == 0) {

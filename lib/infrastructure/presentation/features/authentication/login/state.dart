@@ -6,9 +6,8 @@ import 'package:sprinter/modules/authentication/error.dart';
 
 /// Represents the state for the login screen.
 class LoginState with ChangeNotifier {
-  /// Standard constructor; [initialEmail] fills in the email field.
-  LoginState({String? initialEmail}) {
-    emailController.text = initialEmail ?? '';
+  /// Standard constructor.
+  LoginState() {
     emailController.addListener(_updateCanSubmit);
     passwordController.addListener(_updateCanSubmit);
   }
@@ -62,6 +61,13 @@ class LoginState with ChangeNotifier {
     if (!_disposed) {
       notifyListeners();
     }
+  }
+
+  /// Fills in the [email] of an account that was just created and clears any
+  /// password typed before.
+  void fillRegisteredEmail(String email) {
+    emailController.text = email;
+    passwordController.clear();
   }
 
   /// Attempts to log in the application with the given credentials.

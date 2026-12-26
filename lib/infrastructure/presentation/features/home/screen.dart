@@ -1,12 +1,12 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_co2_card.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_header.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_recent_activities.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_start_activity_button.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_store_goal_card.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/co2_card.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/header.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/recent_activities.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/start_activity_button.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/store_goal_card.dart';
 
-import 'home_state.dart';
+import 'state.dart';
 
 /// The home screen, shown after the user is authenticated.
 class HomeScreen extends StatelessWidget {
@@ -17,13 +17,13 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
       create: (_) => HomeState(),
-      child: const _HomeScreenContent(),
+      child: const _HomeScreen(),
     );
   }
 }
 
-class _HomeScreenContent extends StatelessWidget {
-  const _HomeScreenContent();
+class _HomeScreen extends StatelessWidget {
+  const _HomeScreen();
 
   @override
   Widget build(BuildContext context) {

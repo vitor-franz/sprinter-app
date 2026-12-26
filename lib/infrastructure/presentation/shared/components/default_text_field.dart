@@ -8,7 +8,6 @@ class DefaultTextField extends StatefulWidget {
     super.key,
     required this.controller,
     required this.label,
-    this.icon,
     this.hint,
     this.isPassword = false,
     this.focusNode,
@@ -22,9 +21,6 @@ class DefaultTextField extends StatefulWidget {
 
   /// Label shown above the field.
   final String label;
-
-  /// Optional icon shown at the start of the field.
-  final IconData? icon;
 
   /// Placeholder shown inside the field while it is empty.
   final String? hint;
@@ -56,14 +52,6 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
 
-    final iconColor = WidgetStateColor.resolveWith((states) {
-      if (states.contains(WidgetState.focused)) {
-        return colorScheme.tertiary;
-      }
-
-      return colorScheme.onSurfaceVariant;
-    });
-
     return Column(
       crossAxisAlignment: .start,
       children: [
@@ -92,10 +80,6 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
               hintStyle: textTheme.bodyLarge?.copyWith(
                 color: colorScheme.onSurfaceVariant.withValues(alpha: 0.75),
               ),
-              prefixIcon: widget.icon != null
-                  ? Icon(widget.icon, size: 20)
-                  : null,
-              prefixIconColor: iconColor,
               suffixIcon: widget.isPassword
                   ? IconButton(
                       onPressed: () {

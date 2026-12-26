@@ -3,18 +3,19 @@ import 'package:sprinter/infrastructure/presentation/features/activities/new/scr
 import 'package:sprinter/infrastructure/presentation/features/activities/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/login/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/register/screen.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/home_screen.dart';
-import 'package:sprinter/infrastructure/presentation/features/product/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/products/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/profile/screen.dart';
-import 'package:sprinter/infrastructure/presentation/features/shell/shell_screen.dart';
+import 'package:sprinter/infrastructure/presentation/shared/layout/shell.dart';
 
 /// Store the routes for the application.
 abstract class AppRoutes {
-  /// Defines the route for the Login Screen. An optional email to fill in can
-  /// be passed as `extra` (a [String]).
+  /// Defines the route for the Login Screen.
   static const login = '/login';
 
-  /// Defines the route for the Register Screen.
+  /// Defines the route for the Register Screen, opened over the login (push
+  /// it). Returns the registered email (a [String]) when the account was created
+  /// but the user still has to log in.
   static const register = '/register';
 
   /// Defines the route for the Home Screen (first tab of the bottom navigation).
@@ -39,20 +40,14 @@ GoRouter createRouter({required String initialLocation}) {
   return GoRouter(
     initialLocation: initialLocation,
     routes: [
-      GoRoute(
-        path: AppRoutes.login,
-        builder: (_, state) {
-          final email = state.extra;
-          return LoginScreen(initialEmail: email is String ? email : null);
-        },
-      ),
+      GoRoute(path: AppRoutes.login, builder: (_, _) => const LoginScreen()),
       GoRoute(
         path: AppRoutes.register,
         builder: (_, _) => const RegisterScreen(),
       ),
       StatefulShellRoute.indexedStack(
         builder: (_, _, navigationShell) =>
-            ShellScreen(navigationShell: navigationShell),
+            AppShell(navigationShell: navigationShell),
         branches: [
           StatefulShellBranch(
             routes: [

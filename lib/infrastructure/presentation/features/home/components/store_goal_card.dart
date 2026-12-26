@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/components/home_section_header.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/components/section_header.dart';
+import 'package:sprinter/infrastructure/presentation/features/home/state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
@@ -24,7 +24,7 @@ class HomeStoreGoalCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final goal = this.goal;
@@ -96,7 +96,7 @@ class _GoalProgress extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final l10n = AppLocalizations.of(context)!;
+    final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
