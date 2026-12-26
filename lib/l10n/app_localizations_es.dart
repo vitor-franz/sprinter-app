@@ -148,4 +148,99 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get navProfile => 'Perfil';
+
+  @override
+  String get greetingMorning => 'Buenos días';
+
+  @override
+  String get greetingAfternoon => 'Buenas tardes';
+
+  @override
+  String get greetingEvening => 'Buenas noches';
+
+  @override
+  String leavesBalance(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString hojas',
+      one: '1 hoja',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get co2CardTitle => 'CO₂ evitado esta semana';
+
+  @override
+  String co2CarDistance(String km) {
+    return '≈ $km km que no hiciste en coche';
+  }
+
+  @override
+  String co2Goal(String goal) {
+    return 'meta $goal kg';
+  }
+
+  @override
+  String co2GoalProgress(int percent) {
+    return '$percent% de la meta semanal';
+  }
+
+  @override
+  String get startActivity => 'Iniciar actividad';
+
+  @override
+  String get newActivityTitle => 'Nueva actividad';
+
+  @override
+  String get storeGoalLabel => 'Tu meta';
+
+  @override
+  String get storeGoalSeeStore => 'Ver tienda';
+
+  @override
+  String storeGoalRemaining(String leaves, String price) {
+    return 'Faltan $leaves de $price';
+  }
+
+  @override
+  String get storeGoalReached =>
+      '¡Ya tienes suficientes hojas, canjéalo en la tienda!';
+
+  @override
+  String get storeGoalEmptyTitle => 'Elige un producto como meta';
+
+  @override
+  String get storeGoalEmptyBody =>
+      'Elige un producto en la tienda y sigue cuántas hojas te faltan para él.';
+
+  @override
+  String get recentTitle => 'Recientes';
+
+  @override
+  String get recentHistory => 'Historial';
+
+  @override
+  String get recentEmpty =>
+      'Tus actividades aparecen aquí. ¿Qué tal empezar la primera?';
+
+  @override
+  String get activityWalking => 'Caminata';
+
+  @override
+  String get activityRunning => 'Carrera';
+
+  @override
+  String get activityCycling => 'Paseo en bici';
+
+  @override
+  String get today => 'Hoy';
+
+  @override
+  String get yesterday => 'Ayer';
 }

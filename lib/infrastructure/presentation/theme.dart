@@ -10,7 +10,8 @@ const headingFontFamily = 'Fraunces';
 /// terracotta).
 ///
 /// [ColorScheme.tertiary] is the rewards color (leaves, prizes) and the focus
-/// accent of the fields.
+/// accent of the fields; [ColorScheme.tertiaryFixedDim] is its lighter shade,
+/// for use on the primary color.
 final lightTheme = ThemeData(
   brightness: .light,
   fontFamily: bodyFontFamily,
@@ -25,6 +26,7 @@ final lightTheme = ThemeData(
     onTertiary: Color(0xFFFFFFFF),
     tertiaryContainer: Color(0xFFF6E1D3),
     onTertiaryContainer: Color(0xFF7A3A12),
+    tertiaryFixedDim: Color(0xFFF0A57A),
     error: Color(0xFFB3261E),
     onError: Color(0xFFFFFFFF),
     surface: Color(0xFFFBF8F1),
@@ -51,6 +53,7 @@ final darkTheme = ThemeData(
     onTertiary: Color(0xFF2B1406),
     tertiaryContainer: Color(0xFF3A2418),
     onTertiaryContainer: Color(0xFFF3C4A6),
+    tertiaryFixedDim: Color(0xFFF0A57A),
     error: Color(0xFFF2B8B5),
     onError: Color(0xFF601410),
     surface: Color(0xFF18221C),

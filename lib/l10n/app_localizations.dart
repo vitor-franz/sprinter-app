@@ -345,6 +345,150 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Profile'**
   String get navProfile;
+
+  /// No description provided for @greetingMorning.
+  ///
+  /// In en, this message translates to:
+  /// **'Good morning'**
+  String get greetingMorning;
+
+  /// No description provided for @greetingAfternoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Good afternoon'**
+  String get greetingAfternoon;
+
+  /// No description provided for @greetingEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Good evening'**
+  String get greetingEvening;
+
+  /// The user's balance of leaves, the rewards currency.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{1 leaf} other{{count} leaves}}'**
+  String leavesBalance(int count);
+
+  /// No description provided for @co2CardTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'CO₂ avoided this week'**
+  String get co2CardTitle;
+
+  /// Car kilometers equivalent to the CO2 avoided.
+  ///
+  /// In en, this message translates to:
+  /// **'≈ {km} km you didn\'t drive'**
+  String co2CarDistance(String km);
+
+  /// No description provided for @co2Goal.
+  ///
+  /// In en, this message translates to:
+  /// **'goal {goal} kg'**
+  String co2Goal(String goal);
+
+  /// Screen reader label of the weekly goal ring.
+  ///
+  /// In en, this message translates to:
+  /// **'{percent}% of the weekly goal'**
+  String co2GoalProgress(int percent);
+
+  /// No description provided for @startActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Start activity'**
+  String get startActivity;
+
+  /// No description provided for @newActivityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'New activity'**
+  String get newActivityTitle;
+
+  /// No description provided for @storeGoalLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your goal'**
+  String get storeGoalLabel;
+
+  /// No description provided for @storeGoalSeeStore.
+  ///
+  /// In en, this message translates to:
+  /// **'See store'**
+  String get storeGoalSeeStore;
+
+  /// Leaves still needed for the store goal (already formatted, e.g. '260 leaves') and the product's price.
+  ///
+  /// In en, this message translates to:
+  /// **'{leaves} to go, of {price}'**
+  String storeGoalRemaining(String leaves, String price);
+
+  /// No description provided for @storeGoalReached.
+  ///
+  /// In en, this message translates to:
+  /// **'You have enough leaves, redeem it in the store!'**
+  String get storeGoalReached;
+
+  /// No description provided for @storeGoalEmptyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a product as your goal'**
+  String get storeGoalEmptyTitle;
+
+  /// No description provided for @storeGoalEmptyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a product in the store and track how many leaves you still need for it.'**
+  String get storeGoalEmptyBody;
+
+  /// No description provided for @recentTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Recent'**
+  String get recentTitle;
+
+  /// No description provided for @recentHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'History'**
+  String get recentHistory;
+
+  /// No description provided for @recentEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Your activities show up here. How about starting your first one?'**
+  String get recentEmpty;
+
+  /// No description provided for @activityWalking.
+  ///
+  /// In en, this message translates to:
+  /// **'Walk'**
+  String get activityWalking;
+
+  /// No description provided for @activityRunning.
+  ///
+  /// In en, this message translates to:
+  /// **'Run'**
+  String get activityRunning;
+
+  /// No description provided for @activityCycling.
+  ///
+  /// In en, this message translates to:
+  /// **'Bike ride'**
+  String get activityCycling;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
+  /// No description provided for @yesterday.
+  ///
+  /// In en, this message translates to:
+  /// **'Yesterday'**
+  String get yesterday;
 }
 
 class _AppLocalizationsDelegate

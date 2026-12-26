@@ -148,4 +148,99 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get navProfile => 'Profile';
+
+  @override
+  String get greetingMorning => 'Good morning';
+
+  @override
+  String get greetingAfternoon => 'Good afternoon';
+
+  @override
+  String get greetingEvening => 'Good evening';
+
+  @override
+  String leavesBalance(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$countString leaves',
+      one: '1 leaf',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get co2CardTitle => 'CO₂ avoided this week';
+
+  @override
+  String co2CarDistance(String km) {
+    return '≈ $km km you didn\'t drive';
+  }
+
+  @override
+  String co2Goal(String goal) {
+    return 'goal $goal kg';
+  }
+
+  @override
+  String co2GoalProgress(int percent) {
+    return '$percent% of the weekly goal';
+  }
+
+  @override
+  String get startActivity => 'Start activity';
+
+  @override
+  String get newActivityTitle => 'New activity';
+
+  @override
+  String get storeGoalLabel => 'Your goal';
+
+  @override
+  String get storeGoalSeeStore => 'See store';
+
+  @override
+  String storeGoalRemaining(String leaves, String price) {
+    return '$leaves to go, of $price';
+  }
+
+  @override
+  String get storeGoalReached =>
+      'You have enough leaves, redeem it in the store!';
+
+  @override
+  String get storeGoalEmptyTitle => 'Pick a product as your goal';
+
+  @override
+  String get storeGoalEmptyBody =>
+      'Choose a product in the store and track how many leaves you still need for it.';
+
+  @override
+  String get recentTitle => 'Recent';
+
+  @override
+  String get recentHistory => 'History';
+
+  @override
+  String get recentEmpty =>
+      'Your activities show up here. How about starting your first one?';
+
+  @override
+  String get activityWalking => 'Walk';
+
+  @override
+  String get activityRunning => 'Run';
+
+  @override
+  String get activityCycling => 'Bike ride';
+
+  @override
+  String get today => 'Today';
+
+  @override
+  String get yesterday => 'Yesterday';
 }

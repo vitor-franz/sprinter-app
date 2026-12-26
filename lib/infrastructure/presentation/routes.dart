@@ -1,6 +1,7 @@
 import 'package:go_router/go_router.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/login/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/authentication/register/screen.dart';
+import 'package:sprinter/infrastructure/presentation/features/activities/new/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/activities/screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_screen.dart';
 import 'package:sprinter/infrastructure/presentation/features/profile/screen.dart';
@@ -21,6 +22,10 @@ abstract class AppRoutes {
 
   /// Defines the route for the Activities Screen (second tab).
   static const activities = '/activities';
+
+  /// Defines the route for the New Activity Screen, opened over the main
+  /// sections (push it).
+  static const newActivity = '/new-activity';
 
   /// Defines the route for the Products Screen, the store (third tab).
   static const products = '/products';
@@ -82,6 +87,10 @@ GoRouter createRouter({required String initialLocation}) {
             ],
           ),
         ],
+      ),
+      GoRoute(
+        path: AppRoutes.newActivity,
+        builder: (_, _) => const NewActivityScreen(),
       ),
     ],
   );

@@ -39,5 +39,53 @@
   "navHome": "Home",
   "navActivities": "Activities",
   "navStore": "Store",
-  "navProfile": "Profile"
+  "navProfile": "Profile",
+  "greetingMorning": "Good morning",
+  "greetingAfternoon": "Good afternoon",
+  "greetingEvening": "Good evening",
+  "leavesBalance": "{count, plural, =1{1 leaf} other{{count} leaves}}",
+  "@leavesBalance": {
+    "description": "The user's balance of leaves, the rewards currency.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "format": "decimalPattern"
+      }
+    }
+  },
+  "co2CardTitle": "CO₂ avoided this week",
+  "co2CarDistance": "≈ {km} km you didn't drive",
+  "co2Goal": "goal {goal} kg",
+  "co2GoalProgress": "{percent}% of the weekly goal",
+  "@co2CarDistance": {
+    "description": "Car kilometers equivalent to the CO2 avoided.",
+    "placeholders": { "km": { "type": "String" } }
+  },
+  "@co2Goal": {
+    "placeholders": { "goal": { "type": "String" } }
+  },
+  "@co2GoalProgress": {
+    "description": "Screen reader label of the weekly goal ring.",
+    "placeholders": { "percent": { "type": "int" } }
+  },
+  "startActivity": "Start activity",
+  "newActivityTitle": "New activity",
+  "storeGoalLabel": "Your goal",
+  "storeGoalSeeStore": "See store",
+  "storeGoalRemaining": "{leaves} to go, of {price}",
+  "storeGoalReached": "You have enough leaves, redeem it in the store!",
+  "storeGoalEmptyTitle": "Pick a product as your goal",
+  "storeGoalEmptyBody": "Choose a product in the store and track how many leaves you still need for it.",
+  "recentTitle": "Recent",
+  "recentHistory": "History",
+  "recentEmpty": "Your activities show up here. How about starting your first one?",
+  "activityWalking": "Walk",
+  "activityRunning": "Run",
+  "activityCycling": "Bike ride",
+  "today": "Today",
+  "yesterday": "Yesterday",
+  "@storeGoalRemaining": {
+    "description": "Leaves still needed for the store goal (already formatted, e.g. '260 leaves') and the product's price.",
+    "placeholders": { "leaves": { "type": "String" }, "price": { "type": "String" } }
+  }
 }

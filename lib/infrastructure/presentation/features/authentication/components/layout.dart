@@ -1,5 +1,5 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sprinter/infrastructure/presentation/features/authentication/components/contour_lines.dart';
+import 'package:sprinter/infrastructure/presentation/shared/components/default_contour_lines.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
 
 /// Page layout shared by the authentication screens: contour lines, wordmark,
@@ -34,10 +34,13 @@ class AuthenticationLayout extends StatelessWidget {
       body: SafeArea(
         child: Stack(
           children: [
-            const Positioned(
+            Positioned(
               top: -60,
               right: -150,
-              child: AuthenticationContourLines(),
+              child: DefaultContourLines(
+                lineColor: colorScheme.primary,
+                dotColor: colorScheme.tertiary,
+              ),
             ),
             CustomScrollView(
               slivers: [

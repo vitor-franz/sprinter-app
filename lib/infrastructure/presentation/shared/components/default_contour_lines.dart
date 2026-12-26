@@ -1,21 +1,38 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Decorative topographic contour lines, with a "you are here" dot, drawn
-/// behind the top of the authentication screens.
-class AuthenticationContourLines extends StatelessWidget {
+/// Decorative topographic contour lines, the "Trilha" motif, with an optional
+/// "you are here" dot. Drawn in a 460×360 box scaled to [size].
+class DefaultContourLines extends StatelessWidget {
   /// Standard constructor.
-  const AuthenticationContourLines({super.key});
+  const DefaultContourLines({
+    super.key,
+    required this.lineColor,
+    this.dotColor,
+    this.intensity = 1,
+    this.size = const Size(460, 360),
+  });
+
+  /// Color of the lines, faded from the outermost to the innermost.
+  final Color lineColor;
+
+  /// Color of the dot in the middle; null draws no dot.
+  final Color? dotColor;
+
+  /// Multiplies the lines' opacity: lower values make them subtler.
+  final double intensity;
+
+  /// Size the drawing is scaled to.
+  final Size size;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
-
     return ExcludeSemantics(
       child: CustomPaint(
-        size: const Size(460, 360),
+        size: size,
         painter: _ContourLinesPainter(
-          lineColor: colorScheme.primary,
-          dotColor: colorScheme.tertiary,
+          lineColor: lineColor,
+          dotColor: dotColor,
+          intensity: intensity,
         ),
       ),
     );
@@ -33,10 +50,15 @@ typedef _Contour = ({
 });
 
 class _ContourLinesPainter extends CustomPainter {
-  const _ContourLinesPainter({required this.lineColor, required this.dotColor});
+  const _ContourLinesPainter({
+    required this.lineColor,
+    required this.dotColor,
+    required this.intensity,
+  });
 
   final Color lineColor;
-  final Color dotColor;
+  final Color? dotColor;
+  final double intensity;
 
   /// Nested contours in a 460×360 box, from the outermost to the innermost.
   static const List<_Contour> _contours = [
@@ -94,16 +116,21 @@ class _ContourLinesPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
+    canvas.scale(size.width / 460, size.height / 360);
+
     final paint = Paint()
       ..style = .stroke
       ..strokeWidth = 1.2;
 
     for (final contour in _contours) {
-      paint.color = lineColor.withValues(alpha: contour.opacity);
+      paint.color = lineColor.withValues(alpha: contour.opacity * intensity);
       canvas.drawPath(_buildPath(contour), paint);
     }
 
-    canvas.drawCircle(const Offset(250, 182), 5, Paint()..color = dotColor);
+    final dotColor = this.dotColor;
+    if (dotColor != null) {
+      canvas.drawCircle(const Offset(250, 182), 5, Paint()..color = dotColor);
+    }
   }
 
   Path _buildPath(_Contour contour) {
@@ -145,6 +172,7 @@ class _ContourLinesPainter extends CustomPainter {
   @override
   bool shouldRepaint(_ContourLinesPainter oldDelegate) {
     return oldDelegate.lineColor != lineColor ||
-        oldDelegate.dotColor != dotColor;
+        oldDelegate.dotColor != dotColor ||
+        oldDelegate.intensity != intensity;
   }
 }
