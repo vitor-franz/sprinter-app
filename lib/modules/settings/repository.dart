@@ -1,8 +1,8 @@
-import 'package:sprinter/domain/entities/entity_settings.dart';
-import 'package:sprinter/infrastructure/repositories/settings.dart';
+import 'package:sprinter/entities/settings.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 import 'package:sprinter/logger.dart';
+import 'package:sprinter/modules/settings/spec.dart';
 
 /// Creates the [SettingsRepository] that keeps the app preferences in [storage].
 SettingsRepository newSettingsRepository(AppStorage storage) {

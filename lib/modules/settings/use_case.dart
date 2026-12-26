@@ -1,6 +1,5 @@
-import 'package:sprinter/domain/entities/entity_settings.dart';
-import 'package:sprinter/domain/usecases/settings.dart';
-import 'package:sprinter/infrastructure/repositories/settings.dart';
+import 'package:sprinter/entities/settings.dart';
+import 'package:sprinter/modules/settings/spec.dart';
 
 /// Creates the [SettingsUseCase] backed by [repository].
 SettingsUseCase newSettingsUseCase(SettingsRepository repository) {
