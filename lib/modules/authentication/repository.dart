@@ -1,15 +1,15 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:sprinter/build_flags.dart';
 import 'package:sprinter/core/app_error.dart';
+import 'package:sprinter/core/build_flags.dart';
+import 'package:sprinter/core/logger.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
 import 'package:sprinter/infrastructure/network/error_response.dart';
 import 'package:sprinter/infrastructure/network/send_request.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
-import 'package:sprinter/logger.dart';
 import 'package:sprinter/modules/authentication/error.dart';
 import 'package:sprinter/modules/authentication/spec.dart';
 

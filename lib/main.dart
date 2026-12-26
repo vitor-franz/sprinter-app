@@ -2,16 +2,15 @@ import 'package:flutter_native_splash/flutter_native_splash.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
-import 'package:sprinter/build_flags.dart';
+import 'package:sprinter/core/build_flags.dart';
+import 'package:sprinter/core/logger.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 import 'package:sprinter/infrastructure/presentation/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
-import 'package:sprinter/logger.dart';
 
 Future<void> main() async {
-  // Initializes widget binding before running the app
   WidgetsFlutterBinding.ensureInitialized();
 
   // Without baseURL every request fails as "no connection".
@@ -22,10 +21,8 @@ Future<void> main() async {
     );
   }
 
-  // Add native splash screen
   FlutterNativeSplash.preserve(widgetsBinding: WidgetsBinding.instance);
 
-  // Create the storages, repositories and use cases
   initializeDependencies();
 
   // The splash stays until the saved user and settings are loaded, so the app
@@ -37,15 +34,15 @@ Future<void> main() async {
     initialLocation: appState.user != null ? AppRoutes.home : AppRoutes.login,
   );
 
-  // Remove native splash screen
-  FlutterNativeSplash.remove();
-
   runApp(
     ChangeNotifierProvider.value(
       value: appState,
       child: SprinterApp(router: router),
     ),
   );
+
+  // Only after runApp, so the first frame is already the app's.
+  FlutterNativeSplash.remove();
 }
 
 /// Root widget of the application.

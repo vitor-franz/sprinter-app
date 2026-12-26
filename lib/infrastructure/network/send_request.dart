@@ -2,8 +2,8 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
+import 'package:sprinter/core/logger.dart';
 import 'package:sprinter/core/result.dart';
-import 'package:sprinter/logger.dart';
 
 /// Why a request got no response.
 enum RequestError {
