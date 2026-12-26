@@ -1,16 +1,16 @@
 import 'dart:convert';
 
 import 'package:http/http.dart' as http;
-import 'package:sprinter/domain/entities/entity_activity.dart';
-import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/entities/errors/activity_error.dart';
-import 'package:sprinter/infrastructure/repositories/activity.dart';
+import 'package:sprinter/entities/activity.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/entities/errors/activity_error.dart';
+import 'package:sprinter/modules/activity/spec.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 
-import '../../../build_flags.dart';
-import '../../../domain/entities/entity_error.dart';
-import '../../../logger.dart';
-import '../../storage/keys.dart';
+import 'package:sprinter/build_flags.dart';
+import 'package:sprinter/entities/error.dart';
+import 'package:sprinter/logger.dart';
+import 'package:sprinter/infrastructure/storage/keys.dart';
 
 /// Creates the [ActivityRepository] that calls the activity API, authenticated with the token in [storage].
 ActivityRepository newActivityRepository(AppStorage storage) {

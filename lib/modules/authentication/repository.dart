@@ -2,17 +2,17 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:sprinter/build_flags.dart';
-import 'package:sprinter/domain/entities/entity_error.dart';
-import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/entities/entity_user.dart';
-import 'package:sprinter/domain/entities/errors/app_error.dart';
+import 'package:sprinter/entities/error.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/entities/user.dart';
+import 'package:sprinter/entities/errors/app_error.dart';
 import 'package:sprinter/infrastructure/network/send_request.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 
-import '../../../domain/entities/errors/authentication_error.dart';
-import '../../../logger.dart';
-import '../authentication.dart';
+import 'package:sprinter/entities/errors/authentication_error.dart';
+import 'package:sprinter/logger.dart';
+import 'package:sprinter/modules/authentication/spec.dart';
 
 /// Creates the [AuthenticationRepository] that saves the session in [storage].
 AuthenticationRepository newAuthenticationRepository(AppStorage storage) {

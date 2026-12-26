@@ -1,9 +1,8 @@
-import 'package:sprinter/domain/entities/entity_product.dart';
-import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/usecases/product.dart';
+import 'package:sprinter/entities/product.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/modules/product/spec.dart';
 
-import '../../../infrastructure/repositories/product.dart';
-import '../../entities/errors/product_error.dart';
+import 'package:sprinter/entities/errors/product_error.dart';
 
 /// Creates the [ProductUseCase] backed by [productRepository].
 ProductUseCase newProductUseCase(ProductRepository productRepository) {

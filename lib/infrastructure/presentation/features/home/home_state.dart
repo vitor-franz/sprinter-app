@@ -1,5 +1,5 @@
 import 'package:flutter/foundation.dart';
-import 'package:sprinter/domain/entities/entity_activity.dart';
+import 'package:sprinter/entities/activity.dart';
 
 /// A store product the user chose as their goal, with its price in leaves.
 typedef HomeStoreGoal = ({String productName, int price});

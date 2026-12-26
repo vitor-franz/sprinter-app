@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
-import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/entities/entity_user.dart';
-import 'package:sprinter/domain/entities/errors/authentication_error.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/entities/user.dart';
+import 'package:sprinter/entities/errors/authentication_error.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
 /// Represents the state for the register screen.

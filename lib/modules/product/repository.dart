@@ -2,15 +2,15 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:sprinter/build_flags.dart';
-import 'package:sprinter/domain/entities/entity_error.dart';
-import 'package:sprinter/domain/entities/entity_product.dart';
-import 'package:sprinter/infrastructure/repositories/product.dart';
+import 'package:sprinter/entities/error.dart';
+import 'package:sprinter/entities/product.dart';
+import 'package:sprinter/modules/product/spec.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 
-import '../../../domain/entities/entity_result.dart';
-import '../../../domain/entities/errors/product_error.dart';
-import '../../../logger.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/entities/errors/product_error.dart';
+import 'package:sprinter/logger.dart';
 
 /// Creates the [ProductRepository] that calls the product API, authenticated with the token in [storage].
 ProductRepository newProductRepository(AppStorage storage) {

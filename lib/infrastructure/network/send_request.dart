@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:http/http.dart' as http;
-import 'package:sprinter/domain/entities/entity_result.dart';
+import 'package:sprinter/entities/result.dart';
 import 'package:sprinter/logger.dart';
 
 /// Why a request got no response.

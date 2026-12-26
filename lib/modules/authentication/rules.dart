@@ -1,8 +1,8 @@
 import 'package:email_validator/email_validator.dart';
-import 'package:sprinter/domain/entities/entity_result.dart';
-import 'package:sprinter/domain/entities/entity_user.dart';
+import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/entities/user.dart';
 
-import '../../../entities/errors/authentication_error.dart';
+import 'package:sprinter/entities/errors/authentication_error.dart';
 
 /// Business rules for authentication input.
 class AuthenticationRules {
