@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/infrastructure/presentation/shared/components/default_contour_lines.dart';
-import 'package:sprinter/infrastructure/presentation/theme.dart';
 
 /// Page layout shared by the authentication screens: contour lines, wordmark,
 /// title and subtitle, the screen's form, and a footer pinned to the bottom.
@@ -29,6 +28,7 @@ class AuthenticationLayout extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
       body: SafeArea(
@@ -61,10 +61,7 @@ class AuthenticationLayout extends StatelessWidget {
                             const SizedBox(width: 8),
                             Text(
                               'Sprinter',
-                              style: TextStyle(
-                                fontFamily: headingFontFamily,
-                                fontSize: 20,
-                                fontWeight: .w600,
+                              style: textTheme.titleLarge?.copyWith(
                                 fontStyle: .italic,
                                 color: colorScheme.primary,
                               ),
@@ -72,17 +69,7 @@ class AuthenticationLayout extends StatelessWidget {
                           ],
                         ),
                         const SizedBox(height: 64),
-                        Text(
-                          title,
-                          style: TextStyle(
-                            fontFamily: headingFontFamily,
-                            fontSize: 44,
-                            fontWeight: .w400,
-                            height: 1.05,
-                            letterSpacing: -0.9,
-                            color: colorScheme.onSurface,
-                          ),
-                        ),
+                        Text(title, style: textTheme.displayMedium),
                         const SizedBox(height: 14),
                         Text(
                           subtitle,

@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:sprinter/infrastructure/presentation/app_state.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
-import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Top of the home: a greeting for the time of day with the user's first name,
@@ -17,6 +16,7 @@ class HomeHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final user = context.select<AppState, _HeaderUser?>((state) {
       final user = state.user;
       if (user == null) {
@@ -26,13 +26,7 @@ class HomeHeader extends StatelessWidget {
     });
 
     final greeting = _greeting(l10n, DateTime.now().hour);
-    final nameStyle = TextStyle(
-      fontFamily: headingFontFamily,
-      fontSize: 24,
-      fontWeight: .w600,
-      height: 1.1,
-      color: colorScheme.onSurface,
-    );
+    final nameStyle = textTheme.headlineSmall;
 
     return Row(
       children: [
@@ -45,8 +39,7 @@ class HomeHeader extends StatelessWidget {
                   children: [
                     Text(
                       '$greeting,',
-                      style: TextStyle(
-                        fontSize: 13,
+                      style: textTheme.bodySmall?.copyWith(
                         color: colorScheme.onSurfaceVariant,
                       ),
                     ),
@@ -118,11 +111,8 @@ class _LeavesBalance extends StatelessWidget {
           const SizedBox(width: 6),
           Text(
             l10n.leavesBalance(count),
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: .w600,
-              color: colorScheme.onTertiaryContainer,
-            ),
+            style: Theme.of(context).textTheme.labelLarge
+                ?.copyWith(color: colorScheme.onTertiaryContainer),
           ),
         ],
       ),

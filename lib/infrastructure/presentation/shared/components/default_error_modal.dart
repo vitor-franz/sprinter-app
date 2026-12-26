@@ -90,13 +90,7 @@ class ErrorModal extends StatelessWidget {
                     side: BorderSide(color: colorScheme.outline),
                   ),
                 ),
-                child: Text(
-                  dismissLabel ?? l10n.dismiss,
-                  style: const TextStyle(
-                    fontSize: 14,
-                    fontWeight: FontWeight.w600,
-                  ),
-                ),
+                child: Text(dismissLabel ?? l10n.dismiss),
               ),
             ),
           ],

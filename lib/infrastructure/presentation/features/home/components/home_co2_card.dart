@@ -26,6 +26,7 @@ class HomeCo2Card extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
     final kgFormat = NumberFormat('#,##0.#', locale);
     final kmFormat = NumberFormat('#,##0', locale);
@@ -58,10 +59,7 @@ class HomeCo2Card extends StatelessWidget {
                     children: [
                       Text(
                         l10n.co2CardTitle.toUpperCase(),
-                        style: TextStyle(
-                          fontSize: 12,
-                          fontWeight: .w600,
-                          letterSpacing: 1.4,
+                        style: textTheme.labelMedium?.copyWith(
                           color: textColor.withValues(alpha: 0.75),
                         ),
                       ),
@@ -92,9 +90,7 @@ class HomeCo2Card extends StatelessWidget {
                         l10n.co2CarDistance(
                           kmFormat.format(avoidedKg / _carCo2KgPerKm),
                         ),
-                        style: TextStyle(
-                          fontSize: 13,
-                          height: 1.45,
+                        style: textTheme.bodySmall?.copyWith(
                           color: textColor.withValues(alpha: 0.85),
                         ),
                       ),
@@ -130,6 +126,7 @@ class _GoalRing extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final percent = (progress * 100).round();
     final textColor = colorScheme.onPrimary;
 
@@ -157,8 +154,8 @@ class _GoalRing extends StatelessWidget {
               ),
               Text(
                 goalLabel,
-                style: TextStyle(
-                  fontSize: 11,
+                style: textTheme.labelSmall?.copyWith(
+                  fontWeight: .w400,
                   color: textColor.withValues(alpha: 0.8),
                 ),
               ),

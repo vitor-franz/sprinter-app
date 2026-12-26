@@ -133,6 +133,7 @@ class _RewardsHint extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final l10n = AppLocalizations.of(context);
 
     return Row(
@@ -144,9 +145,7 @@ class _RewardsHint extends StatelessWidget {
         Expanded(
           child: Text(
             l10n!.loginRewardsHint,
-            style: TextStyle(
-              fontSize: 13,
-              height: 1.4,
+            style: textTheme.bodySmall?.copyWith(
               color: colorScheme.onSurfaceVariant,
             ),
           ),

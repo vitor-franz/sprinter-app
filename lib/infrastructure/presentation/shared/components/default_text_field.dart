@@ -54,6 +54,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     final iconColor = WidgetStateColor.resolveWith((states) {
       if (states.contains(WidgetState.focused)) {
@@ -69,9 +70,7 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
         ExcludeSemantics(
           child: Text(
             widget.label.toUpperCase(),
-            style: TextStyle(
-              fontSize: 11,
-              fontWeight: .w600,
+            style: textTheme.labelSmall?.copyWith(
               letterSpacing: 1.3,
               color: colorScheme.onSurfaceVariant,
             ),
@@ -87,16 +86,10 @@ class _DefaultTextFieldState extends State<DefaultTextField> {
             textInputAction: widget.textInputAction,
             obscureText: widget.isPassword && _obscureText,
             cursorColor: colorScheme.tertiary,
-            style: TextStyle(
-              fontSize: 16,
-              fontWeight: .w500,
-              color: colorScheme.onSurface,
-            ),
+            style: textTheme.bodyLarge?.copyWith(fontWeight: .w500),
             decoration: InputDecoration(
               hintText: widget.hint,
-              hintStyle: TextStyle(
-                fontSize: 16,
-                fontWeight: .w400,
+              hintStyle: textTheme.bodyLarge?.copyWith(
                 color: colorScheme.onSurfaceVariant.withValues(alpha: 0.75),
               ),
               prefixIcon: widget.icon != null

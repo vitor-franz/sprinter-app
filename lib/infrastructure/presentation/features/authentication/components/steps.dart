@@ -39,6 +39,7 @@ class _Step extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Container(
       padding: const .symmetric(horizontal: 10, vertical: 8),
@@ -51,9 +52,8 @@ class _Step extends StatelessWidget {
         children: [
           Text(
             number,
-            style: TextStyle(
+            style: textTheme.bodySmall?.copyWith(
               fontFamily: headingFontFamily,
-              fontSize: 13,
               color: colorScheme.tertiary,
             ),
           ),
@@ -64,11 +64,7 @@ class _Step extends StatelessWidget {
             label,
             maxLines: 1,
             overflow: .ellipsis,
-            style: TextStyle(
-              fontSize: 13,
-              fontWeight: .w600,
-              color: colorScheme.onSurface,
-            ),
+            style: textTheme.bodySmall?.copyWith(fontWeight: .w600),
           ),
         ],
       ),

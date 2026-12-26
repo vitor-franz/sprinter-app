@@ -5,7 +5,6 @@ import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/components/home_section_header.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
-import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// The home's latest activities, with a link to the full history; shows a
@@ -21,20 +20,13 @@ class HomeRecentActivities extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: .start,
       children: [
         HomeSectionHeader(
-          title: Text(
-            l10n.recentTitle,
-            style: TextStyle(
-              fontFamily: headingFontFamily,
-              fontSize: 20,
-              fontWeight: .w600,
-              color: colorScheme.onSurface,
-            ),
-          ),
+          title: Text(l10n.recentTitle, style: textTheme.titleLarge),
           linkLabel: l10n.recentHistory,
           onLinkPressed: () => context.go(AppRoutes.activities),
         ),
@@ -44,9 +36,7 @@ class HomeRecentActivities extends StatelessWidget {
             padding: const .symmetric(vertical: 12),
             child: Text(
               l10n.recentEmpty,
-              style: TextStyle(
-                fontSize: 14,
-                height: 1.45,
+              style: textTheme.bodyMedium?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -71,6 +61,7 @@ class _RecentActivityTile extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
     final numberFormat = NumberFormat('#,##0.#', locale);
 
@@ -98,20 +89,12 @@ class _RecentActivityTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                Text(
-                  _name(l10n, activity.type),
-                  style: TextStyle(
-                    fontSize: 15,
-                    fontWeight: .w600,
-                    color: colorScheme.onSurface,
-                  ),
-                ),
+                Text(_name(l10n, activity.type), style: textTheme.titleSmall),
                 const SizedBox(height: 2),
                 Text(
                   '${_date(l10n, locale, activity.date)} · '
                   '${numberFormat.format(activity.distanceKm)} km',
-                  style: TextStyle(
-                    fontSize: 13,
+                  style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
                 ),
@@ -128,9 +111,7 @@ class _RecentActivityTile extends StatelessWidget {
                 activity.avoidedCo2Kg > 0
                     ? '−${numberFormat.format(activity.avoidedCo2Kg)} kg'
                     : '—',
-                style: TextStyle(
-                  fontSize: 14,
-                  fontWeight: .w600,
+                style: textTheme.labelLarge?.copyWith(
                   color: activity.avoidedCo2Kg > 0
                       ? colorScheme.primary
                       : colorScheme.onSurfaceVariant,

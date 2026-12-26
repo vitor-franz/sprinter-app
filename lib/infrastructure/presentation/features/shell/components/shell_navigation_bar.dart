@@ -21,6 +21,7 @@ class ShellNavigationBar extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return DecoratedBox(
       decoration: BoxDecoration(
@@ -37,14 +38,9 @@ class ShellNavigationBar extends StatelessWidget {
         labelBehavior: .alwaysShow,
         labelTextStyle: .resolveWith((states) {
           if (states.contains(WidgetState.selected)) {
-            return TextStyle(
-              fontSize: 11,
-              fontWeight: .w600,
-              color: colorScheme.primary,
-            );
+            return textTheme.labelSmall?.copyWith(color: colorScheme.primary);
           }
-          return TextStyle(
-            fontSize: 11,
+          return textTheme.labelSmall?.copyWith(
             fontWeight: .w500,
             color: colorScheme.onSurfaceVariant,
           );

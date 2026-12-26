@@ -22,6 +22,7 @@ class HomeSectionHeader extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Row(
       crossAxisAlignment: .center,
@@ -33,7 +34,7 @@ class HomeSectionHeader extends StatelessWidget {
             foregroundColor: colorScheme.primary,
             padding: const .symmetric(horizontal: 8),
             minimumSize: const Size(48, 40),
-            textStyle: const TextStyle(fontSize: 13, fontWeight: .w600),
+            textStyle: textTheme.bodySmall?.copyWith(fontWeight: .w600),
           ),
           child: Text(linkLabel),
         ),

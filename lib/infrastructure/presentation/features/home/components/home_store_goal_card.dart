@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/components/home_section_header.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/home_state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
-import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Card with the store product the user is saving leaves for and how many are
@@ -27,6 +26,7 @@ class HomeStoreGoalCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final goal = this.goal;
 
     return Container(
@@ -42,10 +42,7 @@ class HomeStoreGoalCard extends StatelessWidget {
           HomeSectionHeader(
             title: Text(
               l10n.storeGoalLabel.toUpperCase(),
-              style: TextStyle(
-                fontSize: 12,
-                fontWeight: .w600,
-                letterSpacing: 1.4,
+              style: textTheme.labelMedium?.copyWith(
                 color: colorScheme.onSurfaceVariant,
               ),
             ),
@@ -73,25 +70,16 @@ class _EmptyGoal extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
 
     return Column(
       crossAxisAlignment: .start,
       children: [
-        Text(
-          l10n.storeGoalEmptyTitle,
-          style: TextStyle(
-            fontFamily: headingFontFamily,
-            fontSize: 19,
-            fontWeight: .w600,
-            color: colorScheme.onSurface,
-          ),
-        ),
+        Text(l10n.storeGoalEmptyTitle, style: textTheme.titleLarge),
         const SizedBox(height: 6),
         Text(
           l10n.storeGoalEmptyBody,
-          style: TextStyle(
-            fontSize: 13,
-            height: 1.45,
+          style: textTheme.bodySmall?.copyWith(
             color: colorScheme.onSurfaceVariant,
           ),
         ),
@@ -110,6 +98,7 @@ class _GoalProgress extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final colorScheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
     final remaining = goal.price - leavesBalance;
     final progress = goal.price <= 0 ? 1.0 : leavesBalance / goal.price;
@@ -121,12 +110,7 @@ class _GoalProgress extends StatelessWidget {
           goal.productName,
           maxLines: 1,
           overflow: .ellipsis,
-          style: TextStyle(
-            fontFamily: headingFontFamily,
-            fontSize: 19,
-            fontWeight: .w600,
-            color: colorScheme.onSurface,
-          ),
+          style: textTheme.titleLarge,
         ),
 
         const SizedBox(height: 12),
@@ -150,7 +134,9 @@ class _GoalProgress extends StatelessWidget {
                   l10n.leavesBalance(remaining),
                   NumberFormat.decimalPattern(locale).format(goal.price),
                 ),
-          style: TextStyle(fontSize: 13, color: colorScheme.onSurfaceVariant),
+          style: textTheme.bodySmall?.copyWith(
+            color: colorScheme.onSurfaceVariant,
+          ),
         ),
       ],
     );

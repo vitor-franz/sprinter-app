@@ -38,14 +38,12 @@ class AuthenticationRedirectRow extends StatelessWidget {
           onPressed: enabled ? callback : null,
           style: TextButton.styleFrom(
             foregroundColor: colorScheme.primary,
+            textStyle: Theme.of(context).textTheme.titleSmall,
             padding: const EdgeInsets.only(left: 4),
             minimumSize: Size.zero,
             tapTargetSize: MaterialTapTargetSize.shrinkWrap,
           ),
-          child: Text(
-            redirectToRegister ? l10n.signUp : l10n.signIn,
-            style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
-          ),
+          child: Text(redirectToRegister ? l10n.signUp : l10n.signIn),
         ),
       ],
     );
