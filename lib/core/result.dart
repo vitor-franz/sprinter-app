@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 /// Utility class that simplifies handling errors.
 ///
 /// Return a [Result] from a function to indicate success or failure.
@@ -21,7 +19,6 @@ sealed class Result<T, E> {
 }
 
 /// Subclass of Result for values.
-@immutable
 final class Success<T, E> extends Result<T, E> {
   /// Standard constructor.
   const Success(this.value);
@@ -31,7 +28,6 @@ final class Success<T, E> extends Result<T, E> {
 }
 
 /// Subclass of Result for errors.
-@immutable
 final class Failure<T, E> extends Result<T, E> {
   /// Standard constructor.
   const Failure(this.error);

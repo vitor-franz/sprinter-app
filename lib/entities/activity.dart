@@ -1,5 +1,3 @@
-import 'package:flutter/foundation.dart';
-
 /// Represents the possible types of activity.
 enum ActivityType {
   /// Represents an "walking" activity.
@@ -9,20 +7,10 @@ enum ActivityType {
   running,
 
   /// Represents an "cycling" activity.
-  cycling;
-
-  @override
-  String toString() {
-    return switch (this) {
-      .walking => 'Walk',
-      .running => 'Run',
-      .cycling => 'Cycling',
-    };
-  }
+  cycling,
 }
 
 /// Represents a new activity created by the user.
-@immutable
 final class NewActivity {
   /// Standard constructor.
   const NewActivity({required this.activityType, required this.startDate});

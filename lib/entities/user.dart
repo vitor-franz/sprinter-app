@@ -1,7 +1,4 @@
-import 'package:flutter/foundation.dart';
-
 /// Represents the application user.
-@immutable
 final class User {
   /// Standard constructor.
   const User({
@@ -57,7 +54,6 @@ final class User {
 }
 
 /// Represents the user credentials for authentication actions.
-@immutable
 final class UserCredentials {
   /// Standard constructor.
   const UserCredentials({

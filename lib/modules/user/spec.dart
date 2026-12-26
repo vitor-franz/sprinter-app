@@ -1,6 +1,6 @@
-import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
-import 'package:sprinter/entities/errors/user_error.dart';
+import 'package:sprinter/modules/user/error.dart';
 
 /// Defines the contract for user-related business logic
 abstract class UserUseCase {

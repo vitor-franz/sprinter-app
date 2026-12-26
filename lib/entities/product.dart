@@ -1,7 +1,4 @@
-import 'package:flutter/foundation.dart';
-
 /// Defines the Product information
-@immutable
 final class Product {
   /// Standard constructor
   const Product({

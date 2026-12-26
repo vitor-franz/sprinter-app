@@ -1,4 +1,4 @@
-import 'package:sprinter/entities/errors/app_error.dart';
+import 'package:sprinter/core/app_error.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Represents authentication-related errors that can occur during user authentication flows

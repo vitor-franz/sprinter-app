@@ -1,9 +1,9 @@
 import 'package:flutter/widgets.dart';
-import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
-import 'package:sprinter/entities/errors/authentication_error.dart';
+import 'package:sprinter/modules/authentication/error.dart';
 
 /// Represents the state for the login screen.
 class LoginState with ChangeNotifier {

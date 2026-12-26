@@ -1,7 +1,4 @@
-import 'package:flutter/foundation.dart';
-
 /// Represents an error response returned from the backend.
-@immutable
 final class ErrorResponse {
   /// Standard constructor.
   const ErrorResponse({required this.code, required this.message});

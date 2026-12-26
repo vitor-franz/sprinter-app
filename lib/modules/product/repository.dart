@@ -2,14 +2,14 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:sprinter/build_flags.dart';
-import 'package:sprinter/entities/error.dart';
+import 'package:sprinter/infrastructure/network/error_response.dart';
 import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/modules/product/spec.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 
-import 'package:sprinter/entities/result.dart';
-import 'package:sprinter/entities/errors/product_error.dart';
+import 'package:sprinter/core/result.dart';
+import 'package:sprinter/modules/product/error.dart';
 import 'package:sprinter/logger.dart';
 
 /// Creates the [ProductRepository] that calls the product API, authenticated with the token in [storage].

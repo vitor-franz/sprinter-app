@@ -1,6 +1,6 @@
 import 'package:sprinter/entities/activity.dart';
-import 'package:sprinter/entities/result.dart';
-import 'package:sprinter/entities/errors/activity_error.dart';
+import 'package:sprinter/core/result.dart';
+import 'package:sprinter/modules/activity/error.dart';
 import 'package:sprinter/modules/activity/spec.dart';
 
 /// Creates the [ActivityUseCase] backed by [repository].

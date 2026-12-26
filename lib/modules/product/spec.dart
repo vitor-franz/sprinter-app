@@ -1,6 +1,6 @@
 import 'package:sprinter/entities/product.dart';
-import 'package:sprinter/entities/result.dart';
-import 'package:sprinter/entities/errors/product_error.dart';
+import 'package:sprinter/core/result.dart';
+import 'package:sprinter/modules/product/error.dart';
 
 /// Defines the contract for product-related business logic
 abstract class ProductUseCase {

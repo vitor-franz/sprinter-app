@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:sprinter/entities/result.dart';
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
-import 'package:sprinter/entities/errors/user_error.dart';
+import 'package:sprinter/modules/user/error.dart';
 import 'package:sprinter/entities/settings.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
 
