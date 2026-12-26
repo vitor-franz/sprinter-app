@@ -1,8 +1,7 @@
 import 'package:flutter/foundation.dart';
-import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/core/result.dart';
+import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
-
 import 'package:sprinter/modules/product/error.dart';
 
 /// Represents the state for Products Screen

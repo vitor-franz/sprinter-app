@@ -1,5 +1,5 @@
-import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/core/result.dart';
+import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/modules/activity/error.dart';
 
 /// Defines the contract for activity related actions.

@@ -1,9 +1,8 @@
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
-import 'package:sprinter/modules/authentication/spec.dart';
-import 'package:sprinter/modules/authentication/rules.dart';
-
 import 'package:sprinter/modules/authentication/error.dart';
+import 'package:sprinter/modules/authentication/rules.dart';
+import 'package:sprinter/modules/authentication/spec.dart';
 
 /// Creates the [AuthenticationUseCase] backed by [authenticationRepository].
 AuthenticationUseCase newAuthenticationUseCase(

@@ -1,10 +1,10 @@
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
-import 'package:sprinter/modules/user/error.dart';
-import 'package:sprinter/modules/user/spec.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 import 'package:sprinter/logger.dart';
+import 'package:sprinter/modules/user/error.dart';
+import 'package:sprinter/modules/user/spec.dart';
 
 /// Creates the [UserRepository] that reads the current user from [storage].
 UserRepository newUserRepository(AppStorage storage) {

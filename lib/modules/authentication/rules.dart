@@ -1,7 +1,6 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/user.dart';
-
 import 'package:sprinter/modules/authentication/error.dart';
 
 /// Business rules for authentication input.
