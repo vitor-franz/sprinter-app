@@ -1,19 +1,26 @@
+import 'package:sprinter/core/app_error.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Represents activity-related errors that can occur during user activity flows
-enum ActivityError {
-  /// A generic server-side failure occurred
-  internalServerError,
+enum ActivityError implements AppError {
+  /// Any failure without a more specific error
+  unexpectedError('UNEXPECTED'),
 
   /// The request was malformed or contained invalid parameters
-  badRequestError,
+  badRequestError('BAD_REQUEST'),
 
   /// The requested resource or user account could not be found
-  notFoundError;
+  notFoundError('NOT_FOUND');
 
-  /// Translates this error into the user-facing message for the current locale.
+  /// Standard constructor.
+  const ActivityError(this.code);
+
+  @override
+  final String code;
+
+  @override
   String translate(AppLocalizations l10n) => switch (this) {
-    .internalServerError => l10n.internalServerError,
+    .unexpectedError => l10n.unexpectedError,
     .badRequestError => l10n.badRequestError,
     .notFoundError => l10n.notFoundError,
   };

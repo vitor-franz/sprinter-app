@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:sprinter/build_flags.dart';
+import 'package:sprinter/core/app_error.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/infrastructure/network/error_response.dart';
@@ -39,17 +40,15 @@ class _ActivityRepository implements ActivityRepository {
       if (response.statusCode != 200) {
         final errorResponse = ErrorResponse.fromJSON(body);
 
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => Result.failure(.internalServerError),
-          'BAD_REQUEST' => Result.failure(.badRequestError),
-          _ => Result.failure(.internalServerError),
-        };
+        return .failure(
+          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
+        );
       }
 
       return .success(null);
     } catch (e, stackTrace) {
       logger.e("failed to start activity", error: e, stackTrace: stackTrace);
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
   }
 
@@ -71,17 +70,15 @@ class _ActivityRepository implements ActivityRepository {
       if (response.statusCode != 200) {
         final errorResponse = ErrorResponse.fromJSON(body);
 
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => Result.failure(.internalServerError),
-          'BAD_REQUEST' => Result.failure(.badRequestError),
-          _ => Result.failure(.internalServerError),
-        };
+        return .failure(
+          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
+        );
       }
 
       return .success(null);
     } catch (e, stackTrace) {
       logger.e("failed to end activity", error: e, stackTrace: stackTrace);
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
   }
 
@@ -107,11 +104,9 @@ class _ActivityRepository implements ActivityRepository {
       if (response.statusCode != 200) {
         final errorResponse = ErrorResponse.fromJSON(body);
 
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => Result.failure(.internalServerError),
-          'BAD_REQUEST' => Result.failure(.badRequestError),
-          _ => Result.failure(.internalServerError),
-        };
+        return .failure(
+          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
+        );
       }
 
       return .success(null);
@@ -121,7 +116,7 @@ class _ActivityRepository implements ActivityRepository {
         error: e,
         stackTrace: stackTrace,
       );
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
   }
 }

@@ -49,17 +49,8 @@ class _AuthenticationRepository implements AuthenticationRepository {
       return .failure(rejected ? .invalidCredentialsError : .unexpectedError);
     }
 
-    String? token;
-    try {
-      token = jsonDecode(response.body)['token'] as String?;
-    } catch (e, stackTrace) {
-      logger.e(
-        'failed to read login response: ${e.runtimeType}',
-        stackTrace: stackTrace,
-      );
-    }
-
-    if (token == null || token.isEmpty) {
+    final token = _readToken(response);
+    if (token == null) {
       await _clearSession();
       return .failure(.unexpectedError);
     }
@@ -107,17 +98,8 @@ class _AuthenticationRepository implements AuthenticationRepository {
       }
     }
 
-    String? token;
-    try {
-      token = jsonDecode(response.body)['token'] as String?;
-    } catch (e, stackTrace) {
-      logger.e(
-        'failed to read register response: ${e.runtimeType}',
-        stackTrace: stackTrace,
-      );
-    }
-
-    if (token == null || token.isEmpty) {
+    final token = _readToken(response);
+    if (token == null) {
       await _clearSession();
       return .failure(.accountCreatedLoginRequiredError);
     }
@@ -128,6 +110,25 @@ class _AuthenticationRepository implements AuthenticationRepository {
     }
 
     return sessionResult;
+  }
+
+  /// Returns the token of a login or register response; null when it's missing,
+  /// empty or the body can't be read.
+  String? _readToken(http.Response response) {
+    try {
+      final token = jsonDecode(response.body)['token'] as String?;
+      if (token == null || token.isEmpty) {
+        return null;
+      }
+
+      return token;
+    } catch (e, stackTrace) {
+      logger.e(
+        'failed to read token: ${e.runtimeType}',
+        stackTrace: stackTrace,
+      );
+      return null;
+    }
   }
 
   /// Loads the user for [token] and only then saves the session. Any failure

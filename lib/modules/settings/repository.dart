@@ -1,7 +1,9 @@
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/settings.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
 import 'package:sprinter/logger.dart';
+import 'package:sprinter/modules/settings/error.dart';
 import 'package:sprinter/modules/settings/spec.dart';
 
 /// Creates the [SettingsRepository] that keeps the app preferences in [storage].
@@ -30,19 +32,21 @@ class _SettingsRepository implements SettingsRepository {
   }
 
   @override
-  Future<void> updateLanguage(Language? language) async {
+  Future<Result<void, SettingsError>> updateLanguage(Language? language) async {
     try {
       if (language == null) {
         await _storage.delete(StorageKeys.language);
-        return;
+        return .success(null);
       }
 
       await _storage.writeString(
         key: StorageKeys.language,
         value: language.code,
       );
+      return .success(null);
     } catch (e, stackTrace) {
       logger.e('failed to save language', error: e, stackTrace: stackTrace);
+      return .failure(.unexpectedError);
     }
   }
 
@@ -58,11 +62,13 @@ class _SettingsRepository implements SettingsRepository {
   }
 
   @override
-  Future<void> updateTheme(ThemePreference theme) async {
+  Future<Result<void, SettingsError>> updateTheme(ThemePreference theme) async {
     try {
       await _storage.writeString(key: StorageKeys.theme, value: theme.name);
+      return .success(null);
     } catch (e, stackTrace) {
       logger.e('failed to save theme', error: e, stackTrace: stackTrace);
+      return .failure(.unexpectedError);
     }
   }
 }

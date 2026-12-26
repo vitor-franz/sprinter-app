@@ -3,7 +3,7 @@ import 'package:sprinter/entities/user.dart';
 import 'package:sprinter/modules/authentication/error.dart';
 
 /// Defines the contract for authentication-related business logic
-abstract class AuthenticationUseCase {
+abstract interface class AuthenticationUseCase {
   /// Attempts to do login in the app with email and password
   Future<Result<void, AuthenticationError>> attemptLogin(
     UserCredentials credentials,
@@ -16,7 +16,7 @@ abstract class AuthenticationUseCase {
 }
 
 /// Defines the contract for authentication data operations
-abstract class AuthenticationRepository {
+abstract interface class AuthenticationRepository {
   /// Attempts to do login in the app with email and password
   Future<Result<void, AuthenticationError>> attemptLogin(
     UserCredentials credentials,

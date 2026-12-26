@@ -1,4 +1,6 @@
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/settings.dart';
+import 'package:sprinter/modules/settings/error.dart';
 import 'package:sprinter/modules/settings/spec.dart';
 
 /// Creates the [SettingsUseCase] backed by [repository].
@@ -17,7 +19,7 @@ class _SettingsUseCase implements SettingsUseCase {
   }
 
   @override
-  Future<void> updateLanguage(Language? language) async {
+  Future<Result<void, SettingsError>> updateLanguage(Language? language) async {
     return await _repository.updateLanguage(language);
   }
 
@@ -27,7 +29,7 @@ class _SettingsUseCase implements SettingsUseCase {
   }
 
   @override
-  Future<void> updateTheme(ThemePreference theme) async {
+  Future<Result<void, SettingsError>> updateTheme(ThemePreference theme) async {
     return await _repository.updateTheme(theme);
   }
 }

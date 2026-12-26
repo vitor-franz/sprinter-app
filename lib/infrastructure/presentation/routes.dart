@@ -9,7 +9,7 @@ import 'package:sprinter/infrastructure/presentation/features/profile/screen.dar
 import 'package:sprinter/infrastructure/presentation/shared/layout/shell.dart';
 
 /// Store the routes for the application.
-abstract class AppRoutes {
+abstract final class AppRoutes {
   /// Defines the route for the Login Screen.
   static const login = '/login';
 

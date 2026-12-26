@@ -100,11 +100,11 @@ abstract class AppLocalizations {
     Locale('pt'),
   ];
 
-  /// No description provided for @internalServerError.
+  /// No description provided for @unexpectedError.
   ///
   /// In en, this message translates to:
   /// **'Something went wrong on our end. Please try again later or contact support if the issue persists.'**
-  String get internalServerError;
+  String get unexpectedError;
 
   /// No description provided for @badRequestError.
   ///

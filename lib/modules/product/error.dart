@@ -1,25 +1,32 @@
+import 'package:sprinter/core/app_error.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Represents product-related errors that can occur during product operations
-enum ProductError {
-  /// A generic server-side failure occurred
-  internalServerError,
+enum ProductError implements AppError {
+  /// Any failure without a more specific error
+  unexpectedError('UNEXPECTED'),
 
   /// The request was malformed or contained invalid parameters
-  badRequestError,
+  badRequestError('BAD_REQUEST'),
 
   /// The requested product could not be found
-  notFoundError,
+  notFoundError('NOT_FOUND'),
 
   /// The product is out of stock
-  outOfStockError,
+  outOfStockError('OUT_OF_STOCK'),
 
   /// The user is not authorized to perform this action
-  unauthorizedError;
+  unauthorizedError('UNAUTHORIZED');
 
-  /// Translates this error into the user-facing message for the current locale.
+  /// Standard constructor.
+  const ProductError(this.code);
+
+  @override
+  final String code;
+
+  @override
   String translate(AppLocalizations l10n) => switch (this) {
-    .internalServerError => l10n.internalServerError,
+    .unexpectedError => l10n.unexpectedError,
     .badRequestError => l10n.badRequestError,
     .notFoundError => l10n.notFoundError,
     .outOfStockError => l10n.outOfStockError,

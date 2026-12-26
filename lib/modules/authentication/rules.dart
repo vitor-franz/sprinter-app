@@ -4,30 +4,30 @@ import 'package:sprinter/entities/user.dart';
 import 'package:sprinter/modules/authentication/error.dart';
 
 /// Business rules for authentication input.
-class AuthenticationRules {
+abstract final class AuthenticationRules {
   static Result<void, AuthenticationError> _validateName(String name) {
     if (name.length < 3) {
-      return Result.failure(.nameIsTooShortError);
+      return .failure(.nameIsTooShortError);
     }
 
     if (name.length > 32) {
-      return Result.failure(.nameIsTooLongError);
+      return .failure(.nameIsTooLongError);
     }
 
-    return Result.success(null);
+    return .success(null);
   }
 
   static Result<void, AuthenticationError> _validateEmail(String email) {
     if (!EmailValidator.validate(email)) {
-      return Result.failure(.invalidEmailError);
+      return .failure(.invalidEmailError);
     }
 
-    return Result.success(null);
+    return .success(null);
   }
 
   static Result<void, AuthenticationError> _validatePassword(String password) {
     if (password != password.trim()) {
-      return Result.failure(.weakPasswordError);
+      return .failure(.weakPasswordError);
     }
 
     final hasNumber = password.contains(RegExp(r'\d'));
@@ -37,10 +37,10 @@ class AuthenticationRules {
     final validLength = password.length >= 8 && password.length <= 32;
 
     if (validLength && hasNumber && hasSpecial) {
-      return Result.success(null);
+      return .success(null);
     }
 
-    return Result.failure(.weakPasswordError);
+    return .failure(.weakPasswordError);
   }
 
   /// Validates the name, email and password strength of a new account.
@@ -62,6 +62,6 @@ class AuthenticationRules {
       return passwordResult;
     }
 
-    return Result.success(null);
+    return .success(null);
   }
 }

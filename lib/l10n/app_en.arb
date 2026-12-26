@@ -1,5 +1,5 @@
 {
-  "internalServerError": "Something went wrong on our end. Please try again later or contact support if the issue persists.",
+  "unexpectedError": "Something went wrong on our end. Please try again later or contact support if the issue persists.",
   "badRequestError": "The request was malformed or contains invalid data. Please check your input and try again.",
   "notFoundError": "The requested resource could not be found. It may have been deleted or never existed.",
   "noConnectionError": "No internet connection. Check your connection and try again.",

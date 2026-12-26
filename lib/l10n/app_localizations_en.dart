@@ -10,7 +10,7 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get internalServerError =>
+  String get unexpectedError =>
       'Something went wrong on our end. Please try again later or contact support if the issue persists.';
 
   @override

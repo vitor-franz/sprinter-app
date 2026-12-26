@@ -48,7 +48,7 @@ enum AuthenticationError implements AppError {
 
   @override
   String translate(AppLocalizations l10n) => switch (this) {
-    .unexpectedError => l10n.internalServerError,
+    .unexpectedError => l10n.unexpectedError,
     .badRequestError => l10n.badRequestError,
     .notFoundError => l10n.notFoundError,
     .invalidCredentialsError => l10n.invalidCredentialsError,

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:http/http.dart' as http;
 import 'package:sprinter/build_flags.dart';
+import 'package:sprinter/core/app_error.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/infrastructure/network/error_response.dart';
@@ -28,9 +29,8 @@ class _ProductRepository implements ProductRepository {
     final params = {"cursor": cursor.toString()};
 
     try {
-      final url = Uri.parse(
-        '${BuildFlags.baseURL}/api/product/list',
-      ).replace(queryParameters: params);
+      final url = Uri.parse('${BuildFlags.baseURL}/api/product/list')
+          .replace(queryParameters: params);
       final token = await _storage.readString(StorageKeys.authToken);
 
       final response = await http.get(
@@ -45,11 +45,9 @@ class _ProductRepository implements ProductRepository {
       if (response.statusCode != 200) {
         final errorResponse = ErrorResponse.fromJSON(body);
 
-        return switch (errorResponse.code) {
-          'INTERNAL_SERVER_ERROR' => Result.failure(.internalServerError),
-          'BAD_REQUEST' => Result.failure(.badRequestError),
-          _ => Result.failure(.internalServerError),
-        };
+        return .failure(
+          ProductError.values.byCode(errorResponse.code) ?? .unexpectedError,
+        );
       }
 
       final products = (body as List)
@@ -63,7 +61,7 @@ class _ProductRepository implements ProductRepository {
         error: e,
         stackTrace: stackTrace,
       );
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
   }
 }

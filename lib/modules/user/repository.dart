@@ -33,7 +33,7 @@ class _UserRepository implements UserRepository {
         error: e,
         stackTrace: stackTrace,
       );
-      return .failure(.notFoundError);
+      return .failure(.unexpectedError);
     }
   }
 }

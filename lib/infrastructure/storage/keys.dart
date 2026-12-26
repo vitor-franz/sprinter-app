@@ -1,5 +1,5 @@
 /// Defines the constant keys of the storage
-abstract class StorageKeys {
+abstract final class StorageKeys {
   /// Key for language related actions
   static const language = 'app_language';
 

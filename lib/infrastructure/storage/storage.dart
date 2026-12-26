@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 /// Defines the contract for storage operations
-abstract class AppStorage {
+abstract interface class AppStorage {
   /// Reads an string from the storage
   Future<String?> readString(String key);
 

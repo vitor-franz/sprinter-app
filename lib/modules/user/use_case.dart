@@ -10,7 +10,7 @@ UserUseCase newUserUseCase(UserRepository userRepository) {
 
 class _UserUseCase implements UserUseCase {
   const _UserUseCase(this._userRepository);
-  
+
   final UserRepository _userRepository;
 
   @override
