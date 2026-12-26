@@ -5,6 +5,7 @@ import 'package:sprinter/build_flags.dart';
 import 'package:sprinter/domain/entities/entity_error.dart';
 import 'package:sprinter/domain/entities/entity_result.dart';
 import 'package:sprinter/domain/entities/entity_user.dart';
+import 'package:sprinter/domain/entities/errors/app_error.dart';
 import 'package:sprinter/infrastructure/network/send_request.dart';
 import 'package:sprinter/infrastructure/storage/keys.dart';
 import 'package:sprinter/infrastructure/storage/storage.dart';
@@ -46,9 +47,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
       logger.w('login failed with status $status');
 
       final rejected = status >= 400 && status < 500 && status != 429;
-      return .failure(
-        rejected ? .invalidCredentialsError : .internalServerError,
-      );
+      return .failure(rejected ? .invalidCredentialsError : .unexpectedError);
     }
 
     String? token;
@@ -63,7 +62,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
 
     if (token == null || token.isEmpty) {
       await _clearSession();
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
 
     return await _startSession(token);
@@ -90,9 +89,23 @@ class _AuthenticationRepository implements AuthenticationRepository {
     final status = response.statusCode;
     if (status != 200) {
       logger.w('register failed with status $status');
-      return .failure(
-        status == 400 ? _toRegisterError(response) : .internalServerError,
-      );
+
+      try {
+        final errorResponse = ErrorResponse.fromJSON(
+          jsonDecode(response.body) as Map<String, dynamic>,
+        );
+
+        return .failure(
+          AuthenticationError.values.byCode(errorResponse.code) ??
+              .unexpectedError,
+        );
+      } catch (e, stackTrace) {
+        logger.e(
+          'failed to read register error: ${e.runtimeType}',
+          stackTrace: stackTrace,
+        );
+        return .failure(.unexpectedError);
+      }
     }
 
     String? token;
@@ -118,30 +131,6 @@ class _AuthenticationRepository implements AuthenticationRepository {
     return sessionResult;
   }
 
-  /// Maps the backend's error code of a rejected register (status 400).
-  AuthenticationError _toRegisterError(http.Response response) {
-    try {
-      final errorResponse = ErrorResponse.fromJSON(
-        jsonDecode(response.body) as Map<String, dynamic>,
-      );
-
-      return switch (errorResponse.code) {
-        'USER_ALREADY_EXISTS' => .userAlreadyExistsError,
-        'NAME_IS_TOO_SHORT' => .nameIsTooShortError,
-        'NAME_IS_TOO_LONG' => .nameIsTooLongError,
-        'INVALID_EMAIL' => .invalidEmailError,
-        'WEAK_PASSWORD' => .weakPasswordError,
-        _ => .internalServerError,
-      };
-    } catch (e, stackTrace) {
-      logger.e(
-        'failed to read register error: ${e.runtimeType}',
-        stackTrace: stackTrace,
-      );
-      return .internalServerError;
-    }
-  }
-
   /// Loads the user for [token] and only then saves the session. Any failure
   /// clears the stored session, so a leftover one can't survive a failed login.
   Future<Result<void, AuthenticationError>> _startSession(String token) async {
@@ -164,7 +153,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
 
     if (response.statusCode != 200) {
       await _clearSession();
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
 
     try {
@@ -185,7 +174,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
         stackTrace: stackTrace,
       );
       await _clearSession();
-      return .failure(.internalServerError);
+      return .failure(.unexpectedError);
     }
   }
 
@@ -204,7 +193,7 @@ class _AuthenticationRepository implements AuthenticationRepository {
   AuthenticationError _toAuthenticationError(RequestError error) {
     return switch (error) {
       .noConnection => .noConnectionError,
-      .unexpected => .internalServerError,
+      .unexpected => .unexpectedError,
     };
   }
 }

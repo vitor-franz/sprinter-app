@@ -1,47 +1,54 @@
+import 'package:sprinter/domain/entities/errors/app_error.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// Represents authentication-related errors that can occur during user authentication flows
-enum AuthenticationError {
-  /// A generic server-side failure occurred
-  internalServerError,
+enum AuthenticationError implements AppError {
+  /// Any failure without a more specific error, on the server or in the app
+  unexpectedError('UNEXPECTED'),
 
   /// The request was malformed or contained invalid parameters
-  badRequestError,
+  badRequestError('BAD_REQUEST'),
 
   /// The requested resource or user account could not be found
-  notFoundError,
+  notFoundError('NOT_FOUND'),
 
   /// The provided credentials do not match the account
-  invalidCredentialsError,
+  invalidCredentialsError('INVALID_CREDENTIALS'),
 
   /// The request couldn't reach the server (no network or timeout)
-  noConnectionError,
+  noConnectionError('NO_CONNECTION'),
 
   /// The provided name is too short
-  nameIsTooShortError,
+  nameIsTooShortError('NAME_IS_TOO_SHORT'),
 
   /// The provided name is too long
-  nameIsTooLongError,
+  nameIsTooLongError('NAME_IS_TOO_LONG'),
 
   /// The provided biography is too long
-  biographyIsTooLongError,
+  biographyIsTooLongError('BIOGRAPHY_IS_TOO_LONG'),
 
   /// The email address provided is not in a valid format
-  invalidEmailError,
+  invalidEmailError('INVALID_EMAIL'),
 
   /// The password does not meet minimum security requirements
-  weakPasswordError,
+  weakPasswordError('WEAK_PASSWORD'),
 
   /// An account with this email address already exists
-  userAlreadyExistsError,
+  userAlreadyExistsError('USER_ALREADY_EXISTS'),
 
   /// The account was created, but the session couldn't be started; the user
   /// has to log in
-  accountCreatedLoginRequiredError;
+  accountCreatedLoginRequiredError('ACCOUNT_CREATED_LOGIN_REQUIRED');
 
-  /// Translates this error into the user-facing message for the current locale.
+  /// Standard constructor.
+  const AuthenticationError(this.code);
+
+  @override
+  final String code;
+
+  @override
   String translate(AppLocalizations l10n) => switch (this) {
-    .internalServerError => l10n.internalServerError,
+    .unexpectedError => l10n.internalServerError,
     .badRequestError => l10n.badRequestError,
     .notFoundError => l10n.notFoundError,
     .invalidCredentialsError => l10n.invalidCredentialsError,
