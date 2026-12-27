@@ -19,4 +19,12 @@ class _ActivityUseCase implements ActivityUseCase {
   }) async {
     return await _activityRepository.listRecentActivities(limit: limit);
   }
+
+  @override
+  Future<Result<int, ActivityError>> getWeekDistance() async {
+    final now = DateTime.now();
+    final lastSunday = DateTime(now.year, now.month, now.day - now.weekday % 7);
+
+    return await _activityRepository.getWeekDistance(since: lastSunday);
+  }
 }

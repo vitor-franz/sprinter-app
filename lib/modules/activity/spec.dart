@@ -8,6 +8,10 @@ abstract interface class ActivityUseCase {
   Future<Result<List<Activity>, ActivityError>> listRecentActivities({
     required int limit,
   });
+
+  /// Gets the distance covered since the last Sunday (today, on a Sunday), in
+  /// meters.
+  Future<Result<int, ActivityError>> getWeekDistance();
 }
 
 /// Defines the contract for activity data operations.
@@ -16,4 +20,8 @@ abstract interface class ActivityRepository {
   Future<Result<List<Activity>, ActivityError>> listRecentActivities({
     required int limit,
   });
+
+  /// Gets the distance covered in the finished activities started from [since]
+  /// on, in meters.
+  Future<Result<int, ActivityError>> getWeekDistance({required DateTime since});
 }

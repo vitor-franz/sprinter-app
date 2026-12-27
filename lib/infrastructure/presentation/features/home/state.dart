@@ -3,20 +3,22 @@ import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/infrastructure/infrastructure.dart';
+import 'package:sprinter/infrastructure/presentation/shared/utils/co2.dart';
 
 /// State of the home screen.
 class HomeState with ChangeNotifier {
   List<Activity>? _recentActivities;
   ProductGoal? _storeGoal;
+  int _weekDistance = 0;
 
-  // TODO: The leaves balance and the week's CO₂ and goal are still fixed; load
-  //  them from the local database.
+  // TODO: The leaves balance and the weekly CO₂ goal are still fixed; load them
+  //  from the local database.
 
   /// The user's leaves balance.
   int get leavesBalance => 0;
 
   /// CO₂ the user avoided this week, in kilograms.
-  double get avoidedCo2Kg => 0;
+  double get avoidedCo2Kg => distanceToAvoidedCo2Kg(_weekDistance);
 
   /// The weekly goal of avoided CO₂, in kilograms.
   double get weeklyCo2GoalKg => 6;
@@ -34,6 +36,16 @@ class HomeState with ChangeNotifier {
 
     if (result case Success(:final value)) {
       _recentActivities = value;
+      notifyListeners();
+    }
+  }
+
+  /// Loads the week's distance; a failure leaves it as is.
+  Future<void> loadWeekDistance() async {
+    final result = await activityUseCase.getWeekDistance();
+
+    if (result case Success(:final value)) {
+      _weekDistance = value;
       notifyListeners();
     }
   }

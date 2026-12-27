@@ -40,4 +40,29 @@ class _ActivityRepository implements ActivityRepository {
       return .failure(.unexpectedError);
     }
   }
+
+  @override
+  Future<Result<int, ActivityError>> getWeekDistance({
+    required DateTime since,
+  }) async {
+    try {
+      final db = await _database.db;
+
+      final rows = await db.query(
+        ActivitiesTable.tableName,
+        columns: [
+          'COALESCE(SUM(${ActivitiesTable.distanceMeters}), 0) AS distance',
+        ],
+        where:
+            '${ActivitiesTable.finishedAt} IS NOT NULL '
+            'AND ${ActivitiesTable.startedAt} >= ?',
+        whereArgs: [since.toUtc().toIso8601String()],
+      );
+
+      return .success(rows.first['distance'] as int);
+    } catch (e, stackTrace) {
+      logger.e('failed to get week distance', error: e, stackTrace: stackTrace);
+      return .failure(.unexpectedError);
+    }
+  }
 }
