@@ -11,8 +11,6 @@
   "weakPasswordError": "Your password must have 8 to 32 characters, including at least one number and one symbol (anything other than a letter, number or space, e.g. ! or _), and can't start or end with a space.",
   "userAlreadyExistsError": "An account with this email address already exists. Try logging in instead, or use a different email to register.",
   "accountCreatedLoginRequiredError": "Your account was created. Log in to continue.",
-  "outOfStockError": "This product is currently out of stock. Please check back later or choose a different product.",
-  "unauthorizedError": "You do not have permission to perform this action. Please log in with the correct account.",
   "loginTitle": "Every step counts.",
   "stepRedeem": "Redeem",
   "stepCollect": "Collect",

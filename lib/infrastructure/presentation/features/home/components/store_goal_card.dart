@@ -1,8 +1,8 @@
 import 'package:go_router/go_router.dart';
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:sprinter/entities/product.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/components/section_header.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
@@ -17,7 +17,7 @@ class HomeStoreGoalCard extends StatelessWidget {
   });
 
   /// The chosen product; null when the user has no goal yet.
-  final HomeStoreGoal? goal;
+  final ProductGoal? goal;
 
   /// The user's leaves balance.
   final int leavesBalance;
@@ -91,7 +91,7 @@ class _EmptyGoal extends StatelessWidget {
 class _GoalProgress extends StatelessWidget {
   const _GoalProgress({required this.goal, required this.leavesBalance});
 
-  final HomeStoreGoal goal;
+  final ProductGoal goal;
   final int leavesBalance;
 
   @override
@@ -107,7 +107,7 @@ class _GoalProgress extends StatelessWidget {
       crossAxisAlignment: .start,
       children: [
         Text(
-          goal.productName,
+          goal.name,
           maxLines: 1,
           overflow: .ellipsis,
           style: textTheme.titleLarge,

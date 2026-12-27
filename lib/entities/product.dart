@@ -40,3 +40,20 @@ final class Product {
     );
   }
 }
+
+/// The store product the user is saving leaves for.
+final class ProductGoal {
+  /// Standard constructor.
+  const ProductGoal({required this.name, required this.price});
+
+  /// Name of the product.
+  final String name;
+
+  /// Price of the product, in leaves.
+  final int price;
+
+  /// Returns a [ProductGoal] from the given JSON.
+  factory ProductGoal.fromJSON(Map<String, dynamic> json) {
+    return ProductGoal(name: json['name'], price: json['price']);
+  }
+}

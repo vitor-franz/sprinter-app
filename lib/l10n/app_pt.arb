@@ -11,8 +11,6 @@
   "weakPasswordError": "Sua senha deve ter de 8 a 32 caracteres, com pelo menos um número e um símbolo (qualquer caractere que não seja letra, número ou espaço, ex.: ! ou _), e não pode começar nem terminar com espaço.",
   "userAlreadyExistsError": "Já existe uma conta com este e-mail. Tente fazer login ou use um e-mail diferente para se cadastrar.",
   "accountCreatedLoginRequiredError": "Sua conta foi criada. Faça login para continuar.",
-  "outOfStockError": "Este produto está indisponível no momento. Verifique novamente mais tarde ou escolha um produto diferente.",
-  "unauthorizedError": "Você não tem permissão para realizar esta ação. Faça login com a conta correta.",
   "loginTitle": "Cada passo conta.",
   "stepRedeem": "Troque",
   "stepCollect": "Acumule",

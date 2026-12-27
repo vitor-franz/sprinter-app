@@ -58,14 +58,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your account was created. Log in to continue.';
 
   @override
-  String get outOfStockError =>
-      'This product is currently out of stock. Please check back later or choose a different product.';
-
-  @override
-  String get unauthorizedError =>
-      'You do not have permission to perform this action. Please log in with the correct account.';
-
-  @override
   String get loginTitle => 'Every step counts.';
 
   @override

@@ -172,18 +172,6 @@ abstract class AppLocalizations {
   /// **'Your account was created. Log in to continue.'**
   String get accountCreatedLoginRequiredError;
 
-  /// No description provided for @outOfStockError.
-  ///
-  /// In en, this message translates to:
-  /// **'This product is currently out of stock. Please check back later or choose a different product.'**
-  String get outOfStockError;
-
-  /// No description provided for @unauthorizedError.
-  ///
-  /// In en, this message translates to:
-  /// **'You do not have permission to perform this action. Please log in with the correct account.'**
-  String get unauthorizedError;
-
   /// No description provided for @loginTitle.
   ///
   /// In en, this message translates to:

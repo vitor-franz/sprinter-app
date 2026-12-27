@@ -58,14 +58,6 @@ class AppLocalizationsEs extends AppLocalizations {
       'Tu cuenta fue creada. Inicia sesión para continuar.';
 
   @override
-  String get outOfStockError =>
-      'Este producto actualmente está agotado. Por favor, revisa más tarde o elige un producto diferente.';
-
-  @override
-  String get unauthorizedError =>
-      'No tienes permiso para realizar esta acción. Por favor, inicia sesión con la cuenta correcta.';
-
-  @override
   String get loginTitle => 'Cada paso cuenta.';
 
   @override

@@ -58,14 +58,6 @@ class AppLocalizationsPt extends AppLocalizations {
       'Sua conta foi criada. Faça login para continuar.';
 
   @override
-  String get outOfStockError =>
-      'Este produto está indisponível no momento. Verifique novamente mais tarde ou escolha um produto diferente.';
-
-  @override
-  String get unauthorizedError =>
-      'Você não tem permissão para realizar esta ação. Faça login com a conta correta.';
-
-  @override
   String get loginTitle => 'Cada passo conta.';
 
   @override

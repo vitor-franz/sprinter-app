@@ -16,7 +16,9 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ChangeNotifierProvider(
-      create: (_) => HomeState()..loadRecentActivities(),
+      create: (_) => HomeState()
+        ..loadRecentActivities()
+        ..loadStoreGoal(),
       child: const _HomeScreen(),
     );
   }

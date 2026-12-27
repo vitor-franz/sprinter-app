@@ -1,66 +1,39 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-import 'package:sprinter/core/app_error.dart';
-import 'package:sprinter/core/build_flags.dart';
 import 'package:sprinter/core/logger.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/product.dart';
-import 'package:sprinter/infrastructure/network/error_response.dart';
-import 'package:sprinter/infrastructure/storage/keys.dart';
-import 'package:sprinter/infrastructure/storage/storage.dart';
+import 'package:sprinter/infrastructure/database/database.dart';
+import 'package:sprinter/infrastructure/database/tables/products.dart';
 import 'package:sprinter/modules/product/error.dart';
 import 'package:sprinter/modules/product/spec.dart';
 
-/// Creates the [ProductRepository] that calls the product API, authenticated with the token in [storage].
-ProductRepository newProductRepository(AppStorage storage) {
-  return _ProductRepository(storage);
+/// Creates the [ProductRepository] that keeps the products in [database].
+ProductRepository newProductRepository(AppDatabase database) {
+  return _ProductRepository(database);
 }
 
 class _ProductRepository implements ProductRepository {
-  const _ProductRepository(this._storage);
+  const _ProductRepository(this._database);
 
-  final AppStorage _storage;
+  final AppDatabase _database;
 
   @override
-  Future<Result<List<Product>, ProductError>> listPaginatedProducts(
-    int cursor,
-  ) async {
-    final params = {"cursor": cursor.toString()};
-
+  Future<Result<ProductGoal?, ProductError>> getProductGoal() async {
     try {
-      final url = Uri.parse('${BuildFlags.baseURL}/api/product/list')
-          .replace(queryParameters: params);
-      final token = await _storage.readString(StorageKeys.authToken);
+      final db = await _database.db;
 
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      final rows = await db.query(
+        ProductsTable.tableName,
+        columns: [ProductsTable.name, ProductsTable.price],
+        where: '${ProductsTable.isGoal} = 1',
+        limit: 1,
       );
-      final body = jsonDecode(response.body);
-
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return .failure(
-          ProductError.values.byCode(errorResponse.code) ?? .unexpectedError,
-        );
+      if (rows.isEmpty) {
+        return .success(null);
       }
 
-      final products = (body as List)
-          .map((product) => Product.fromJSON(product as Map<String, dynamic>))
-          .toList();
-
-      return .success(products);
+      return .success(ProductGoal.fromJSON(rows.first));
     } catch (e, stackTrace) {
-      logger.e(
-        "failed to list paginated products",
-        error: e,
-        stackTrace: stackTrace,
-      );
+      logger.e('failed to get product goal', error: e, stackTrace: stackTrace);
       return .failure(.unexpectedError);
     }
   }

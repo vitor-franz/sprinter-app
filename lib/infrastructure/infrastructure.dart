@@ -43,7 +43,7 @@ void initializeDependencies() {
 
   // Repositories
   final authenticationRepository = newAuthenticationRepository(secureStorage);
-  final productRepository = newProductRepository(secureStorage);
+  final productRepository = newProductRepository(database);
   final activityRepository = newActivityRepository(database);
   final userRepository = newUserRepository(secureStorage);
   final settingsRepository = newSettingsRepository(sharedPreferencesStorage);

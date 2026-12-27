@@ -14,9 +14,7 @@ class _ProductUseCase implements ProductUseCase {
   final ProductRepository _productRepository;
 
   @override
-  Future<Result<List<Product>, ProductError>> getPaginatedProducts(
-    int cursor,
-  ) async {
-    return await _productRepository.listPaginatedProducts(cursor);
+  Future<Result<ProductGoal?, ProductError>> getProductGoal() async {
+    return await _productRepository.getProductGoal();
   }
 }

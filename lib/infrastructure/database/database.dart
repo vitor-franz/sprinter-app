@@ -1,4 +1,5 @@
 import 'package:sprinter/infrastructure/database/tables/activities.dart';
+import 'package:sprinter/infrastructure/database/tables/products.dart';
 import 'package:sqflite/sqflite.dart';
 
 /// The app's local database, passed to the repositories that need it.
@@ -18,6 +19,7 @@ final class AppDatabase {
       version: 1,
       onCreate: (db, _) async {
         await db.execute(ActivitiesTable.createTable);
+        await db.execute(ProductsTable.createTable);
       },
     );
   }
