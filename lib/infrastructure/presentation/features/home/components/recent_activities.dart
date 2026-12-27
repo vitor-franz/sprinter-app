@@ -3,8 +3,8 @@ import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/entities/activity.dart';
 import 'package:sprinter/infrastructure/presentation/features/home/components/section_header.dart';
-import 'package:sprinter/infrastructure/presentation/features/home/state.dart';
 import 'package:sprinter/infrastructure/presentation/routes.dart';
+import 'package:sprinter/infrastructure/presentation/shared/utils/co2.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
 
 /// The home's latest activities, with a link to the full history; shows a
@@ -13,14 +13,15 @@ class HomeRecentActivities extends StatelessWidget {
   /// Standard constructor.
   const HomeRecentActivities({super.key, required this.activities});
 
-  /// The latest finished activities, newest first.
-  final List<HomeRecentActivity> activities;
+  /// The latest finished activities, newest first; null until they load.
+  final List<Activity>? activities;
 
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final colorScheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final activities = this.activities;
 
     return Column(
       crossAxisAlignment: .start,
@@ -31,7 +32,9 @@ class HomeRecentActivities extends StatelessWidget {
           onLinkPressed: () => context.go(AppRoutes.activities),
         ),
 
-        if (activities.isEmpty)
+        // Until they load, only the title shows: the invitation would be wrong
+        // for a user who has activities.
+        if (activities != null && activities.isEmpty)
           Padding(
             padding: const .symmetric(vertical: 12),
             child: Text(
@@ -41,7 +44,7 @@ class HomeRecentActivities extends StatelessWidget {
               ),
             ),
           )
-        else
+        else if (activities != null)
           for (final (index, activity) in activities.indexed) ...[
             if (index > 0)
               Divider(height: 1, color: colorScheme.outlineVariant),
@@ -55,7 +58,7 @@ class HomeRecentActivities extends StatelessWidget {
 class _RecentActivityTile extends StatelessWidget {
   const _RecentActivityTile({required this.activity});
 
-  final HomeRecentActivity activity;
+  final Activity activity;
 
   @override
   Widget build(BuildContext context) {
@@ -64,6 +67,7 @@ class _RecentActivityTile extends StatelessWidget {
     final textTheme = Theme.of(context).textTheme;
     final locale = Localizations.localeOf(context).toString();
     final numberFormat = NumberFormat('#,##0.#', locale);
+    final avoidedCo2Kg = distanceToAvoidedCo2Kg(activity.distanceMeters);
 
     return Padding(
       padding: const .symmetric(vertical: 10),
@@ -89,11 +93,16 @@ class _RecentActivityTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: .start,
               children: [
-                Text(_name(l10n, activity.type), style: textTheme.titleSmall),
+                Text(
+                  activity.name ?? _typeName(l10n, activity.type),
+                  maxLines: 1,
+                  overflow: .ellipsis,
+                  style: textTheme.titleSmall,
+                ),
                 const SizedBox(height: 2),
                 Text(
-                  '${_date(l10n, locale, activity.date)} · '
-                  '${numberFormat.format(activity.distanceKm)} km',
+                  '${_date(l10n, locale, activity.startedAt.toLocal())} · '
+                  '${numberFormat.format(activity.distanceMeters / 1000)} km',
                   style: textTheme.bodySmall?.copyWith(
                     color: colorScheme.onSurfaceVariant,
                   ),
@@ -104,28 +113,13 @@ class _RecentActivityTile extends StatelessWidget {
 
           const SizedBox(width: 12),
 
-          Column(
-            crossAxisAlignment: .end,
-            children: [
-              Text(
-                activity.avoidedCo2Kg > 0
-                    ? '−${numberFormat.format(activity.avoidedCo2Kg)} kg'
-                    : '—',
-                style: textTheme.labelLarge?.copyWith(
-                  color: activity.avoidedCo2Kg > 0
-                      ? colorScheme.primary
-                      : colorScheme.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 2),
-              Text(
-                '+${l10n.leavesBalance(activity.leaves)}',
-                style: TextStyle(
-                  fontSize: 12,
-                  color: colorScheme.onTertiaryContainer,
-                ),
-              ),
-            ],
+          Text(
+            avoidedCo2Kg > 0 ? '−${numberFormat.format(avoidedCo2Kg)} kg' : '—',
+            style: textTheme.labelLarge?.copyWith(
+              color: avoidedCo2Kg > 0
+                  ? colorScheme.primary
+                  : colorScheme.onSurfaceVariant,
+            ),
           ),
         ],
       ),
@@ -140,7 +134,7 @@ class _RecentActivityTile extends StatelessWidget {
     };
   }
 
-  String _name(AppLocalizations l10n, ActivityType type) {
+  String _typeName(AppLocalizations l10n, ActivityType type) {
     return switch (type) {
       .walking => l10n.activityWalking,
       .running => l10n.activityRunning,

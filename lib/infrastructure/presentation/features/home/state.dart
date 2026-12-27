@@ -1,23 +1,17 @@
 import 'package:flutter/foundation.dart';
+import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/activity.dart';
+import 'package:sprinter/infrastructure/infrastructure.dart';
 
 /// A store product the user chose as their goal, with its price in leaves.
 typedef HomeStoreGoal = ({String productName, int price});
 
-/// A finished activity, as listed in the home's recent activities.
-typedef HomeRecentActivity = ({
-  ActivityType type,
-  DateTime date,
-  double distanceKm,
-  double avoidedCo2Kg,
-  int leaves,
-});
-
 /// State of the home screen.
 class HomeState with ChangeNotifier {
-  // TODO: The backend doesn't send any of these yet (leaves balance, the
-  //  week's CO₂ and goal, the store goal, recent activities); load them once
-  //  it does.
+  List<Activity>? _recentActivities;
+
+  // TODO: The leaves balance, the week's CO₂ and goal, and the store goal are
+  //  still fixed; load them from the local database.
 
   /// The user's leaves balance.
   int get leavesBalance => 0;
@@ -32,6 +26,16 @@ class HomeState with ChangeNotifier {
   /// chosen.
   HomeStoreGoal? get storeGoal => null;
 
-  /// The latest finished activities, newest first.
-  List<HomeRecentActivity> get recentActivities => const [];
+  /// The latest finished activities, newest first; null until they load.
+  List<Activity>? get recentActivities => _recentActivities;
+
+  /// Loads the latest activities; a failure leaves the list as is.
+  Future<void> loadRecentActivities() async {
+    final result = await activityUseCase.listRecentActivities(limit: 3);
+
+    if (result case Success(:final value)) {
+      _recentActivities = value;
+      notifyListeners();
+    }
+  }
 }

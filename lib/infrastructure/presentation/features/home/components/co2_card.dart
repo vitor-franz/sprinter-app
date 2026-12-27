@@ -3,12 +3,9 @@ import 'dart:math' as math;
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:sprinter/infrastructure/presentation/shared/components/default_contour_lines.dart';
+import 'package:sprinter/infrastructure/presentation/shared/utils/co2.dart';
 import 'package:sprinter/infrastructure/presentation/theme.dart';
 import 'package:sprinter/l10n/app_localizations.dart';
-
-/// Average CO₂ a gasoline passenger car emits per kilometer, used to show the
-/// avoided CO₂ as car kilometers.
-const _carCo2KgPerKm = 0.12;
 
 /// Card with the CO₂ the user avoided this week, what it means in car
 /// kilometers, and a ring with the progress towards the weekly goal.
@@ -88,7 +85,7 @@ class HomeCo2Card extends StatelessWidget {
 
                       Text(
                         l10n.co2CarDistance(
-                          kmFormat.format(avoidedKg / _carCo2KgPerKm),
+                          kmFormat.format(co2ToCarDistanceKm(avoidedKg)),
                         ),
                         style: textTheme.bodySmall?.copyWith(
                           color: textColor.withValues(alpha: 0.85),

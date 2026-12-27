@@ -10,22 +10,47 @@ enum ActivityType {
   cycling,
 }
 
-/// Represents a new activity created by the user.
-final class NewActivity {
+/// Represents an outdoor activity made by the user.
+final class Activity {
   /// Standard constructor.
-  const NewActivity({required this.activityType, required this.startDate});
+  const Activity({
+    required this.id,
+    required this.type,
+    required this.name,
+    required this.distanceMeters,
+    required this.startedAt,
+    required this.finishedAt,
+  });
 
-  /// The type for the activity made.
-  final ActivityType activityType;
+  /// Unique identifier for the activity.
+  final String id;
 
-  /// The date the activity started.
-  final DateTime startDate;
+  /// Type of the activity.
+  final ActivityType type;
 
-  /// Transforms an [NewActivity] in a JSON.
-  Map<String, dynamic> toJSON() {
-    return {
-      'activity_type': activityType.name,
-      'start_date': startDate.toIso8601String(),
-    };
+  /// Name given by the user, null when they didn't set one.
+  final String? name;
+
+  /// Distance covered, in meters.
+  final int distanceMeters;
+
+  /// When the activity started, in UTC.
+  final DateTime startedAt;
+
+  /// When the activity finished, in UTC; null while it's in progress.
+  final DateTime? finishedAt;
+
+  /// Returns an [Activity] from the given JSON.
+  factory Activity.fromJSON(Map<String, dynamic> json) {
+    final finishedAt = json['finished_at'] as String?;
+
+    return Activity(
+      id: json['id'],
+      type: ActivityType.values.byName(json['type']),
+      name: json['name'],
+      distanceMeters: json['distance_meters'],
+      startedAt: DateTime.parse(json['started_at']),
+      finishedAt: finishedAt == null ? null : DateTime.parse(finishedAt),
+    );
   }
 }

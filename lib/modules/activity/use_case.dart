@@ -14,19 +14,9 @@ class _ActivityUseCase implements ActivityUseCase {
   final ActivityRepository _activityRepository;
 
   @override
-  Future<Result<void, ActivityError>> startActivity(ActivityType type) async {
-    return await _activityRepository.startActivity(type);
-  }
-
-  @override
-  Future<Result<void, ActivityError>> endActivity(NewActivity activity) async {
-    return await _activityRepository.endActivity(activity);
-  }
-
-  @override
-  Future<Result<NewActivity?, ActivityError>> checkIfHasCurrentActivity(
-    int userID,
-  ) async {
-    return await _activityRepository.checkIfHasCurrentActivity(userID);
+  Future<Result<List<Activity>, ActivityError>> listRecentActivities({
+    required int limit,
+  }) async {
+    return await _activityRepository.listRecentActivities(limit: limit);
   }
 }

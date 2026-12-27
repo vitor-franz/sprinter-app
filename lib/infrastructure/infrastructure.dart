@@ -1,3 +1,4 @@
+import 'package:sprinter/infrastructure/database/database.dart';
 import 'package:sprinter/infrastructure/storage/impl/secure_storage.dart';
 import 'package:sprinter/infrastructure/storage/impl/shared_preferences_storage.dart';
 import 'package:sprinter/modules/activity/repository.dart';
@@ -31,8 +32,11 @@ late final UserUseCase userUseCase;
 /// Global instance for the settings use case.
 late final SettingsUseCase settingsUseCase;
 
-/// Creates the storages, repositories and use cases of the app.
+/// Creates the database, storages, repositories and use cases of the app.
 void initializeDependencies() {
+  // Local database
+  final database = AppDatabase();
+
   // App storage
   final secureStorage = newSecureStorage();
   final sharedPreferencesStorage = newSharedPreferencesStorage();
@@ -40,7 +44,7 @@ void initializeDependencies() {
   // Repositories
   final authenticationRepository = newAuthenticationRepository(secureStorage);
   final productRepository = newProductRepository(secureStorage);
-  final activityRepository = newActivityRepository(secureStorage);
+  final activityRepository = newActivityRepository(database);
   final userRepository = newUserRepository(secureStorage);
   final settingsRepository = newSettingsRepository(sharedPreferencesStorage);
 

@@ -1,118 +1,39 @@
-import 'dart:convert';
-
-import 'package:http/http.dart' as http;
-import 'package:sprinter/core/app_error.dart';
-import 'package:sprinter/core/build_flags.dart';
 import 'package:sprinter/core/logger.dart';
 import 'package:sprinter/core/result.dart';
 import 'package:sprinter/entities/activity.dart';
-import 'package:sprinter/infrastructure/network/error_response.dart';
-import 'package:sprinter/infrastructure/storage/keys.dart';
-import 'package:sprinter/infrastructure/storage/storage.dart';
+import 'package:sprinter/infrastructure/database/database.dart';
+import 'package:sprinter/infrastructure/database/tables/activities.dart';
 import 'package:sprinter/modules/activity/error.dart';
 import 'package:sprinter/modules/activity/spec.dart';
 
-/// Creates the [ActivityRepository] that calls the activity API, authenticated with the token in [storage].
-ActivityRepository newActivityRepository(AppStorage storage) {
-  return _ActivityRepository(storage);
+/// Creates the [ActivityRepository] that keeps the activities in [database].
+ActivityRepository newActivityRepository(AppDatabase database) {
+  return _ActivityRepository(database);
 }
 
 class _ActivityRepository implements ActivityRepository {
-  const _ActivityRepository(this._storage);
+  const _ActivityRepository(this._database);
 
-  final AppStorage _storage;
-
-  @override
-  Future<Result<void, ActivityError>> startActivity(ActivityType type) async {
-    try {
-      final url = Uri.parse('${BuildFlags.baseURL}/api/activity/start');
-      final token = await _storage.readString(StorageKeys.authToken);
-
-      final response = await http.post(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      final body = jsonDecode(response.body);
-
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return .failure(
-          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
-        );
-      }
-
-      return .success(null);
-    } catch (e, stackTrace) {
-      logger.e("failed to start activity", error: e, stackTrace: stackTrace);
-      return .failure(.unexpectedError);
-    }
-  }
+  final AppDatabase _database;
 
   @override
-  Future<Result<void, ActivityError>> endActivity(NewActivity activity) async {
+  Future<Result<List<Activity>, ActivityError>> listRecentActivities({
+    required int limit,
+  }) async {
     try {
-      final url = Uri.parse('${BuildFlags.baseURL}/api/activity/end');
-      final token = await _storage.readString(StorageKeys.authToken);
+      final db = await _database.db;
 
-      final response = await http.post(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
+      final rows = await db.query(
+        ActivitiesTable.tableName,
+        where: '${ActivitiesTable.finishedAt} IS NOT NULL',
+        orderBy: '${ActivitiesTable.finishedAt} DESC',
+        limit: limit,
       );
-      final body = jsonDecode(response.body);
 
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return .failure(
-          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
-        );
-      }
-
-      return .success(null);
-    } catch (e, stackTrace) {
-      logger.e("failed to end activity", error: e, stackTrace: stackTrace);
-      return .failure(.unexpectedError);
-    }
-  }
-
-  @override
-  Future<Result<NewActivity?, ActivityError>> checkIfHasCurrentActivity(
-    int userID,
-  ) async {
-    try {
-      final url = Uri.parse(
-        '${BuildFlags.baseURL}/api/activity/current/$userID',
-      );
-      final token = await _storage.readString(StorageKeys.authToken);
-
-      final response = await http.get(
-        url,
-        headers: {
-          'Content-Type': 'application/json',
-          'Authorization': 'Bearer $token',
-        },
-      );
-      final body = jsonDecode(response.body);
-
-      if (response.statusCode != 200) {
-        final errorResponse = ErrorResponse.fromJSON(body);
-
-        return .failure(
-          ActivityError.values.byCode(errorResponse.code) ?? .unexpectedError,
-        );
-      }
-
-      return .success(null);
+      return .success(rows.map(Activity.fromJSON).toList());
     } catch (e, stackTrace) {
       logger.e(
-        "failed to check if has current activity",
+        'failed to list recent activities',
         error: e,
         stackTrace: stackTrace,
       );

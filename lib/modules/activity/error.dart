@@ -4,13 +4,7 @@ import 'package:sprinter/l10n/app_localizations.dart';
 /// Represents activity-related errors that can occur during user activity flows
 enum ActivityError implements AppError {
   /// Any failure without a more specific error
-  unexpectedError('UNEXPECTED'),
-
-  /// The request was malformed or contained invalid parameters
-  badRequestError('BAD_REQUEST'),
-
-  /// The requested resource or user account could not be found
-  notFoundError('NOT_FOUND');
+  unexpectedError('UNEXPECTED');
 
   /// Standard constructor.
   const ActivityError(this.code);
@@ -21,7 +15,5 @@ enum ActivityError implements AppError {
   @override
   String translate(AppLocalizations l10n) => switch (this) {
     .unexpectedError => l10n.unexpectedError,
-    .badRequestError => l10n.badRequestError,
-    .notFoundError => l10n.notFoundError,
   };
 }
